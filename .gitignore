@@ -1,0 +1,38 @@
+# Gradle
+.gradle/
+**/build/
+
+# Android build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local configuration
+local.properties
+google-services.json
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# Keystore files
+*.jks
+*.keystore
+
+# Native build
+.externalNativeBuild/
+.cxx/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Android Studio captures
+captures/
+
+# Kotlin
+.kotlin/
