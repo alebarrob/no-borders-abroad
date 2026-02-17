@@ -12,11 +12,11 @@ class GetScholarshipsByDeadlineMonth(
     private val repository: ScholarshipRepository
 ) {
     operator fun invoke(year: Int, month: Int): Flow<List<Scholarship>> {
-        val start = LocalDate(year = year, month = month, day = 1)
+        val start = LocalDate(year, month, day = 1)
         val end = start
             .plus(value = 1, unit = DateTimeUnit.MONTH)
             .minus(value = 1, unit = DateTimeUnit.DAY)
 
-        return repository.getScholarshipsByDeadlineBetween(start = start, end = end)
+        return repository.getScholarshipsByDeadlineBetween(start, end)
     }
 }

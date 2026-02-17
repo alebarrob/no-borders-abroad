@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.nobordersabroad.android.library)
     alias(libs.plugins.nobordersabroad.hilt)
+    alias(libs.plugins.nobordersabroad.android.room)
 }
 
 android {

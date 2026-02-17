@@ -7,5 +7,5 @@ import kotlinx.coroutines.flow.Flow
 class GetScholarshipDetails(
     private val repository: ScholarshipRepository
 ) {
-    operator fun invoke(id: Long): Flow<Scholarship?> = repository.getScholarshipDetails(id)
+    operator fun invoke(id: Long): Flow<Scholarship?> = repository.getScholarshipById(id)
 }
