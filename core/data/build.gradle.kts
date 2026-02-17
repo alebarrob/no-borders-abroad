@@ -1,0 +1,14 @@
+plugins {
+    alias(libs.plugins.nobordersabroad.android.library)
+    alias(libs.plugins.nobordersabroad.android.room)
+    alias(libs.plugins.nobordersabroad.hilt)
+    alias(libs.plugins.nobordersabroad.unit.tests)
+}
+
+android {
+    namespace = "barrera.alejandro.nobordersabroad.data"
+}
+
+dependencies {
+    implementation(project(":core:domain"))
+}
