@@ -29,10 +29,6 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 "implementation",
                 libs.findLibrary("androidx-core-ktx").orElseThrow().get()
             )
-            dependencies.add(
-                "implementation",
-                libs.findLibrary("androidx-lifecycle-runtime-ktx").orElseThrow().get()
-            )
         }
     }
 }
