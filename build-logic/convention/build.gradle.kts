@@ -33,6 +33,11 @@ gradlePlugin {
             implementationClass = "barrera.alejandro.nobordersabroad.buildlogic.convention.AndroidLibraryConventionPlugin"
         }
 
+        register("featureConvention") {
+            id = "nobordersabroad.feature"
+            implementationClass = "barrera.alejandro.nobordersabroad.buildlogic.convention.FeatureConventionPlugin"
+        }
+
         register("jvmLibraryConvention") {
             id = "nobordersabroad.jvm.library"
             implementationClass = "barrera.alejandro.nobordersabroad.buildlogic.convention.JvmLibraryConventionPlugin"
