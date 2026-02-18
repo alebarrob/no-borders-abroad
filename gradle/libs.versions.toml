@@ -16,12 +16,18 @@ espressoCore = "3.7.0"
 appcompat = "1.7.1"
 material = "1.13.0"
 kotlinx-datetime = "0.7.1"
+nav3 = "1.0.1"
+lifecycleViewmodelNav3 = "2.10.0"
+kotlinxSerializationCore = "1.10.0"
 
 [libraries]
 # AndroidX core / lifecycle
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+# Serialization
+kotlinx-serialization-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-core", version.ref = "kotlinxSerializationCore" }
 
 # Compose (BOM + artifacts)
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
@@ -47,6 +53,11 @@ hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "androidxHilt" }
 
+# Navigation3
+androidx-navigation3-runtime = { group = "androidx.navigation3", name = "navigation3-runtime", version.ref = "nav3" }
+androidx-navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "nav3" }
+androidx-lifecycle-viewmodel-navigation3 = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "lifecycleViewmodelNav3" }
+
 # Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -68,6 +79,7 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 room = { id = "androidx.room", version.ref = "room" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
 # Convention plugins (defined in build-logic)
 nobordersabroad-android-room = { id = "nobordersabroad.android.room" }
@@ -77,6 +89,7 @@ nobordersabroad-android-compose = { id = "nobordersabroad.android.compose" }
 nobordersabroad-android-application = { id = "nobordersabroad.android.application" }
 nobordersabroad-android-library = { id = "nobordersabroad.android.library" }
 nobordersabroad-feature = { id = "nobordersabroad.feature" }
+nobordersabroad-feature-navigation = { id = "nobordersabroad.feature.navigation" }
 nobordersabroad-unit-tests = { id = "nobordersabroad.unit.tests" }
 nobordersabroad-android-tests = { id = "nobordersabroad.android.tests" }
 

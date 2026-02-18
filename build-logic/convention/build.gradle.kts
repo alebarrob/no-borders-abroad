@@ -38,6 +38,11 @@ gradlePlugin {
             implementationClass = "barrera.alejandro.nobordersabroad.buildlogic.convention.FeatureConventionPlugin"
         }
 
+        register("featureNavigationConvention") {
+            id = "nobordersabroad.feature.navigation"
+            implementationClass = "barrera.alejandro.nobordersabroad.buildlogic.convention.FeatureNavigationConventionPlugin"
+        }
+
         register("jvmLibraryConvention") {
             id = "nobordersabroad.jvm.library"
             implementationClass = "barrera.alejandro.nobordersabroad.buildlogic.convention.JvmLibraryConventionPlugin"

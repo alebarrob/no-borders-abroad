@@ -37,6 +37,18 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                 "implementation",
                 libs.findLibrary("androidx-activity-compose").orElseThrow().get()
             )
+            dependencies.add(
+                "implementation",
+                libs.findLibrary("androidx-navigation3-runtime").orElseThrow().get()
+            )
+            dependencies.add(
+                "implementation",
+                libs.findLibrary("androidx-navigation3-ui").orElseThrow().get()
+            )
+            dependencies.add(
+                "implementation",
+                libs.findLibrary("androidx-lifecycle-viewmodel-navigation3").orElseThrow().get()
+            )
         }
     }
 }
