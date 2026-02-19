@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name" translatable="false">No Borders Abroad</string>
+    <string name="arrow_back_description">Navigate back</string>
+    <string name="scholarships_calendar_title">Scholarships</string>
 </resources>

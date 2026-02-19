@@ -10,11 +10,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import barrera.alejandro.nobordersabroad.components.TopBar
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ScholarshipCalendar
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ScholarshipsByDay
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.scholarshipsEntryBuilder
@@ -39,7 +41,19 @@ fun NoBordersAbroadApp() {
     val backStack = rememberNavBackStack(ScholarshipCalendar)
 
     Scaffold(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            val current = backStack.last()
+            TopBar(
+                title = when (current) {
+                    is ScholarshipCalendar -> stringResource(R.string.scholarships_calendar_title)
+                    is ScholarshipsByDay -> "…"
+                    else -> ""
+                },
+                canNavigateBack = backStack.size > 1,
+                onNavigateBack = { backStack.removeLastOrNull() }
+            )
+        }
     ) { innerPadding ->
         NavDisplay(
             backStack = backStack,
