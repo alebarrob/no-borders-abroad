@@ -31,7 +31,7 @@ class DefaultScholarshipRepository(
             .flowOn(context = dispatcher)
     }
 
-    override fun getScholarshipById(id: Long): Flow<Scholarship?> = dao.getScholarshipById(id)
+    override fun getScholarshipById(id: Int): Flow<Scholarship?> = dao.getScholarshipById(id)
         .map { scholarshipEntity ->
             scholarshipEntity?.toScholarship()
         }

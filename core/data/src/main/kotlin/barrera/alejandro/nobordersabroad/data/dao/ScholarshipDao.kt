@@ -19,5 +19,5 @@ interface ScholarshipDao {
     ): Flow<List<ScholarshipEntity>>
 
     @Query("SELECT * FROM scholarships WHERE id = :id LIMIT 1")
-    fun getScholarshipById(id: Long): Flow<ScholarshipEntity?>
+    fun getScholarshipById(id: Int): Flow<ScholarshipEntity?>
 }

@@ -5,4 +5,6 @@
     <string name="calendar_has_scholarships">tiene becas</string>
     <string name="error_message">Algo salió mal</string>
     <string name="retry">Reintentar</string>
+    <string name="deadline_until">Fecha límite hasta %1$s</string>
+    <string name="scholarship_title_with_country">%1$s en %2$s</string>
 </resources>

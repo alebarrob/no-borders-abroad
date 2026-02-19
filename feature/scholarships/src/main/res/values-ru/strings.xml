@@ -5,4 +5,6 @@
     <string name="calendar_has_scholarships">есть стипендии</string>
     <string name="error_message">Что-то пошло не так</string>
     <string name="retry">Повторить</string>
+    <string name="deadline_until">Срок подачи до %1$s</string>
+    <string name="scholarship_title_with_country">%1$s в %2$s</string>
 </resources>

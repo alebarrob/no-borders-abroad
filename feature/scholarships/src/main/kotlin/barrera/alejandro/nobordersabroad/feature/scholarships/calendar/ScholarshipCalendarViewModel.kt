@@ -27,7 +27,6 @@ import javax.inject.Inject
 class ScholarshipCalendarViewModel @Inject constructor(
     private val getScholarshipsByDeadlineMonth: GetScholarshipsByDeadlineMonth
 ) : ViewModel() {
-
     private val visibleYearMonth = MutableStateFlow(YearMonth.now())
     private val refreshTrigger = MutableStateFlow(0)
 
@@ -58,11 +57,11 @@ class ScholarshipCalendarViewModel @Inject constructor(
 
     fun onEvent(event: ScholarshipCalendarEvent) {
         when (event) {
-            ScholarshipCalendarEvent.NextMonthClicked -> visibleYearMonth.update { yearMonth ->
+            is ScholarshipCalendarEvent.NextMonthClicked -> visibleYearMonth.update { yearMonth ->
                 yearMonth.plusMonths(1)
             }
 
-            ScholarshipCalendarEvent.PreviousMonthClicked -> visibleYearMonth.update { yearMonth ->
+            is ScholarshipCalendarEvent.PreviousMonthClicked -> visibleYearMonth.update { yearMonth ->
                 yearMonth.minusMonths(1)
             }
 
@@ -77,7 +76,7 @@ class ScholarshipCalendarViewModel @Inject constructor(
             }
 
             is ScholarshipCalendarEvent.Retry -> {
-                refreshTrigger.update { it + 1 }
+                refreshTrigger.update { attempts -> attempts + 1 }
             }
         }
     }

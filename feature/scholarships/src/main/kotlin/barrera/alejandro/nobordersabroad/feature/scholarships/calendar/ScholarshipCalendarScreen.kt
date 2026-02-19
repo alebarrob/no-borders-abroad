@@ -71,7 +71,7 @@ fun ScholarshipCalendarScreen(
 
 @Preview(showBackground = true)
 @Composable
-fun CalendarPreview() {
+fun CalendarScreenPreview() {
     NoBordersAbroadTheme {
         ScholarshipCalendarScreen(
             state = ScholarshipCalendarState.Success(

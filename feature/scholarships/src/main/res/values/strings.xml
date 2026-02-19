@@ -5,4 +5,6 @@
     <string name="calendar_has_scholarships">has scholarships</string>
     <string name="error_message">Something went wrong</string>
     <string name="retry">Retry</string>
+    <string name="deadline_until">Deadline until %1$s</string>
+    <string name="scholarship_title_with_country">%1$s in %2$s</string>
 </resources>

@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 data object ScholarshipCalendar : NavKey
 
 @Serializable
-data class ScholarshipDetails(val id: String) : NavKey
+data class ScholarshipsByDay(val dateIso: String) : NavKey
 
 @Serializable
-data class ScholarshipsByDay(val dateIso: String) : NavKey
+data class ScholarshipDetails(val id: Int) : NavKey

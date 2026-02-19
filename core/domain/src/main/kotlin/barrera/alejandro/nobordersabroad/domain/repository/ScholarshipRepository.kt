@@ -10,5 +10,5 @@ interface ScholarshipRepository {
         end: LocalDate
     ): Flow<List<Scholarship>>
 
-    fun getScholarshipById(id: Long): Flow<Scholarship?>
+    fun getScholarshipById(id: Int): Flow<Scholarship?>
 }

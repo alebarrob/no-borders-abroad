@@ -36,6 +36,7 @@ private val LightScheme = lightColorScheme(
     inverseSurface = inverseSurfaceLight,
     inverseOnSurface = inverseOnSurfaceLight,
     inversePrimary = inversePrimaryLight,
+    surfaceContainer = surfaceContainerLight,
 )
 
 private val DarkScheme = darkColorScheme(
@@ -67,6 +68,7 @@ private val DarkScheme = darkColorScheme(
     inverseSurface = inverseSurfaceDark,
     inverseOnSurface = inverseOnSurfaceDark,
     inversePrimary = inversePrimaryDark,
+    surfaceContainer = surfaceContainerDark,
 )
 
 @Composable

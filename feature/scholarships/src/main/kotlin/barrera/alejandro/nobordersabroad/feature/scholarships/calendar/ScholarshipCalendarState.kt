@@ -5,9 +5,11 @@ import java.time.YearMonth
 
 sealed interface ScholarshipCalendarState {
     data object Loading : ScholarshipCalendarState
+
     data class Success(
         val yearMonth: YearMonth,
         val scholarships: List<ScholarshipUi>
     ) : ScholarshipCalendarState
+
     data object Failure : ScholarshipCalendarState
 }

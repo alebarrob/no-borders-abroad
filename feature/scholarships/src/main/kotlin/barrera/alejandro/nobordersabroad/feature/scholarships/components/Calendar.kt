@@ -113,9 +113,9 @@ private fun CalendarMonthHeader(
     val typography = MaterialTheme.typography
 
     val monthLabel = remember(yearMonth, locale) {
-        val monthName = yearMonth.month.getDisplayName(TextStyle.FULL, locale)
+        val formatter = DateTimeFormatter.ofPattern(MONTH_YEAR_PATTERN, locale)
 
-        "${monthName.replaceFirstChar { char -> char.titlecase(locale) }} ${yearMonth.year}"
+        yearMonth.format(formatter)
     }
 
     Row(
@@ -323,6 +323,7 @@ private data class DayCell(
 
 private const val DAYS_OF_WEEK = 7
 private const val CONTENT_DESCRIPTION_SEPARATOR = ", "
+private const val MONTH_YEAR_PATTERN = "LLLL yyyy"
 
 @Preview(showBackground = true)
 @Composable

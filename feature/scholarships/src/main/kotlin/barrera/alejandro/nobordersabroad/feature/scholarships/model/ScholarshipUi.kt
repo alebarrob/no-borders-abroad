@@ -4,7 +4,7 @@ import androidx.annotation.DrawableRes
 import java.time.LocalDate
 
 data class ScholarshipUi(
-    val id: Long,
+    val id: Int,
     val title: String,
     val description: String,
     val deadline: LocalDate,

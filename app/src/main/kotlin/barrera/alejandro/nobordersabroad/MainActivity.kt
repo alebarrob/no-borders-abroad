@@ -18,10 +18,13 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import barrera.alejandro.nobordersabroad.components.TopBar
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ScholarshipCalendar
+import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ScholarshipDetails
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ScholarshipsByDay
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.scholarshipsEntryBuilder
 import barrera.alejandro.nobordersabroad.ui.theme.NoBordersAbroadTheme
 import dagger.hilt.android.AndroidEntryPoint
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -47,7 +50,14 @@ fun NoBordersAbroadApp() {
             TopBar(
                 title = when (current) {
                     is ScholarshipCalendar -> stringResource(R.string.scholarships_calendar_title)
-                    is ScholarshipsByDay -> "…"
+
+                    is ScholarshipsByDay -> {
+                        val date = LocalDate.parse(current.dateIso)
+                        val formatter = DateTimeFormatter.ofPattern(TOP_BAR_DATE_PATTERN)
+
+                        date.format(formatter)
+                    }
+
                     else -> ""
                 },
                 canNavigateBack = backStack.size > 1,
@@ -71,9 +81,14 @@ fun NoBordersAbroadApp() {
                 scholarshipsEntryBuilder(
                     onNavigateToScholarshipsByDayScreen = { dateIso ->
                         backStack.add(ScholarshipsByDay(dateIso = dateIso))
+                    },
+                    onNavigateToScholarshipDetailsScreen = { id ->
+                        backStack.add(ScholarshipDetails(id = id))
                     }
                 )
             }
         )
     }
 }
+
+private const val TOP_BAR_DATE_PATTERN = "EEE, d MMMM"
