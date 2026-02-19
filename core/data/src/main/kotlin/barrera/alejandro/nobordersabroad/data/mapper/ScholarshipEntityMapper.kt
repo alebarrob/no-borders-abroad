@@ -2,13 +2,13 @@ package barrera.alejandro.nobordersabroad.data.mapper
 
 import barrera.alejandro.nobordersabroad.data.entity.ScholarshipEntity
 import barrera.alejandro.nobordersabroad.domain.model.Scholarship
-import kotlinx.datetime.LocalDate
+import java.time.LocalDate
 
 fun ScholarshipEntity.toScholarship(): Scholarship =
     Scholarship(
         id = id,
         title = title,
-        countryCode = countryCode,
+        countryCode = countryCode.uppercase(),
         description = description,
-        deadline = LocalDate.fromEpochDays(deadlineEpochDay.toInt())
+        deadline = LocalDate.ofEpochDay(deadlineEpochDay)
     )

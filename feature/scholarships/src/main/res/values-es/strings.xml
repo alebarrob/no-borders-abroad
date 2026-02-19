@@ -1,0 +1,8 @@
+<resources>
+    <string name="calendar_previous_month_description">Mes anterior</string>
+    <string name="calendar_next_month_description">Mes siguiente</string>
+    <string name="calendar_today">hoy</string>
+    <string name="calendar_has_scholarships">tiene becas</string>
+    <string name="error_message">Algo salió mal</string>
+    <string name="retry">Reintentar</string>
+</resources>

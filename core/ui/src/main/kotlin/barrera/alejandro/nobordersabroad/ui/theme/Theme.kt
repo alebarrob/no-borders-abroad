@@ -1,10 +1,11 @@
-package barrera.alejandro.nobordersabroad.theme
+package barrera.alejandro.nobordersabroad.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 
 private val LightScheme = lightColorScheme(
     primary = primaryLight,
@@ -73,9 +74,16 @@ fun NoBordersAbroadTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) DarkScheme else LightScheme,
-        typography = Typography,
-        content = content
-    )
+    CompositionLocalProvider(
+        values = arrayOf(
+            LocalDimensions provides Dimensions(),
+            LocalOpacity provides Opacity()
+        )
+    ) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) DarkScheme else LightScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }

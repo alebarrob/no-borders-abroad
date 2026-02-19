@@ -21,7 +21,7 @@ object DatabaseModule {
         context,
         NoBordersAbroadDatabase::class.java,
         NoBordersAbroadDatabase.NAME
-    ).createFromAsset(databaseFilePath = "true_love_challenge_database.db")
+    ).createFromAsset(databaseFilePath = "no_borders_abroad_database.db")
         .fallbackToDestructiveMigration(dropAllTables = true)
         .build()
 }

@@ -1,0 +1,8 @@
+<resources>
+    <string name="calendar_previous_month_description">Previous month</string>
+    <string name="calendar_next_month_description">Next month</string>
+    <string name="calendar_today">today</string>
+    <string name="calendar_has_scholarships">has scholarships</string>
+    <string name="error_message">Something went wrong</string>
+    <string name="retry">Retry</string>
+</resources>

@@ -22,12 +22,17 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 compileOptions {
                     sourceCompatibility = JavaVersion.VERSION_17
                     targetCompatibility = JavaVersion.VERSION_17
+                    isCoreLibraryDesugaringEnabled = true
                 }
             }
 
             dependencies.add(
                 "implementation",
                 libs.findLibrary("androidx-core-ktx").orElseThrow().get()
+            )
+            dependencies.add(
+                "coreLibraryDesugaring",
+                libs.findLibrary("desugar-jdk-libs").get()
             )
         }
     }

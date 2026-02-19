@@ -1,6 +1,6 @@
 package barrera.alejandro.nobordersabroad.domain.model
 
-import kotlinx.datetime.LocalDate
+import java.time.LocalDate
 
 data class Scholarship(
     val id: Long,

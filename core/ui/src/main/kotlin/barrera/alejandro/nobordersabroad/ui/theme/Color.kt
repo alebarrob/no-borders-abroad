@@ -1,4 +1,4 @@
-package barrera.alejandro.nobordersabroad.theme
+package barrera.alejandro.nobordersabroad.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

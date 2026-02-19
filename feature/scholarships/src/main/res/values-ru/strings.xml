@@ -1,0 +1,8 @@
+<resources>
+    <string name="calendar_previous_month_description">Предыдущий месяц</string>
+    <string name="calendar_next_month_description">В следующем месяце</string>
+    <string name="calendar_today">сегодня</string>
+    <string name="calendar_has_scholarships">есть стипендии</string>
+    <string name="error_message">Что-то пошло не так</string>
+    <string name="retry">Повторить</string>
+</resources>

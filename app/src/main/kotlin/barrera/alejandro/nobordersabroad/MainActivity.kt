@@ -16,8 +16,9 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ScholarshipCalendar
+import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ScholarshipsByDay
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.scholarshipsEntryBuilder
-import barrera.alejandro.nobordersabroad.theme.NoBordersAbroadTheme
+import barrera.alejandro.nobordersabroad.ui.theme.NoBordersAbroadTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -53,7 +54,11 @@ fun NoBordersAbroadApp() {
                 rememberViewModelStoreNavEntryDecorator()
             ),
             entryProvider = entryProvider {
-                scholarshipsEntryBuilder()
+                scholarshipsEntryBuilder(
+                    onNavigateToScholarshipsByDayScreen = { dateIso ->
+                        backStack.add(ScholarshipsByDay(dateIso = dateIso))
+                    }
+                )
             }
         )
     }
