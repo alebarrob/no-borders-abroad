@@ -26,7 +26,7 @@ import java.time.LocalDate
 @Composable
 fun ScholarshipsByDeadlineDayScreen(
     viewModel: ScholarshipsByDeadlineDayViewModel,
-    onNavigateToScholarshipDetailsScreen: (Int) -> Unit
+    onNavigateToScholarshipDetailsScreen: (Int, String) -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -34,7 +34,10 @@ fun ScholarshipsByDeadlineDayScreen(
         viewModel.uiEvent.collect { event ->
             when (event) {
                 is ScholarshipsByDeadlineDayUiEvent.NavigateToScholarshipDetailsScreen -> {
-                    onNavigateToScholarshipDetailsScreen(event.id)
+                    onNavigateToScholarshipDetailsScreen(
+                        event.id,
+                        event.title
+                    )
                 }
             }
         }
@@ -65,8 +68,10 @@ fun ScholarshipsByDeadlineDayScreen(
         is ScholarshipsByDeadlineDayState.Success -> {
             ScholarshipsByDeadlineDayList(
                 scholarships = state.scholarships,
-                onScholarshipClick = { id ->
-                    onEvent(ScholarshipsByDeadlineDayEvent.ScholarshipSelected(id))
+                onScholarshipClick = { id, title ->
+                    onEvent(
+                        ScholarshipsByDeadlineDayEvent.ScholarshipSelected(id, title)
+                    )
                 },
                 modifier = Modifier
                     .fillMaxSize()
@@ -79,7 +84,7 @@ fun ScholarshipsByDeadlineDayScreen(
 @Composable
 private fun ScholarshipsByDeadlineDayList(
     scholarships: List<ScholarshipUi>,
-    onScholarshipClick: (Int) -> Unit,
+    onScholarshipClick: (Int, String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val dimensions = LocalDimensions.current
@@ -95,7 +100,12 @@ private fun ScholarshipsByDeadlineDayList(
         ) { scholarship ->
             ScholarshipCard(
                 scholarship = scholarship,
-                onClick = { onScholarshipClick(scholarship.id) },
+                onClick = {
+                    onScholarshipClick(
+                        scholarship.id,
+                        scholarship.title
+                    )
+                },
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -112,26 +122,41 @@ fun ScholarshipsByDeadlineDayScreenPreview() {
                     ScholarshipUi(
                         id = 1,
                         title = "Fulbright",
-                        description = "Study in the US",
+                        description = ScholarshipUi.LocalizedTextUi(
+                            en = "Study in the US",
+                            es = "Estudia en Estados Unidos",
+                            ru = "Учёба в США"
+                        ),
                         deadline = LocalDate.of(2027, 4, 17),
                         country = "United States",
-                        flagRes = R.drawable.flag_us_ic
+                        flagRes = R.drawable.flag_us_ic,
+                        url = "https://fulbrightprogram.org/"
                     ),
                     ScholarshipUi(
                         id = 2,
                         title = "CAPES",
-                        description = "Brazil scholarships",
+                        description = ScholarshipUi.LocalizedTextUi(
+                            en = "Scholarships in Brazil",
+                            es = "Becas en Brasil",
+                            ru = "Стипендии в Бразилии"
+                        ),
                         deadline = LocalDate.of(2027, 7, 20),
                         country = "Brazil",
-                        flagRes = R.drawable.flag_br_ic
+                        flagRes = R.drawable.flag_br_ic,
+                        url = "https://www.gov.br/capes/"
                     ),
                     ScholarshipUi(
                         id = 3,
                         title = "MAEC-AECID",
-                        description = "Spain scholarships",
+                        description = ScholarshipUi.LocalizedTextUi(
+                            en = "Scholarships in Spain",
+                            es = "Becas en España",
+                            ru = "Стипендии в Испании"
+                        ),
                         deadline = LocalDate.of(2027, 9, 1),
                         country = "Spain",
-                        flagRes = R.drawable.flag_es_ic
+                        flagRes = R.drawable.flag_es_ic,
+                        url = "https://www.aecid.es/"
                     )
                 )
             ),

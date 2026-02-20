@@ -54,7 +54,6 @@ fun ScholarshipCalendarScreen(
 
         is ScholarshipCalendarState.Success -> {
             val daysWithScholarships = state.scholarships
-                .asSequence()
                 .map { scholarship -> scholarship.deadline }
                 .toSet()
 
@@ -80,18 +79,41 @@ fun CalendarScreenPreview() {
                     ScholarshipUi(
                         id = 1,
                         title = "Fulbright",
-                        description = "Study in the US",
-                        deadline = LocalDate.of(2027, 7, 20),
+                        description = ScholarshipUi.LocalizedTextUi(
+                            en = "Study in the US",
+                            es = "Estudia en Estados Unidos",
+                            ru = "Учёба в США"
+                        ),
+                        deadline = LocalDate.of(2027, 4, 17),
                         country = "United States",
-                        flagRes = R.drawable.flag_us_ic
+                        flagRes = R.drawable.flag_us_ic,
+                        url = "https://fulbrightprogram.org/"
                     ),
                     ScholarshipUi(
                         id = 2,
-                        title = "DAAD EPOS Scholarship",
-                        description = "Postgraduate courses in Germany for professionals from developing countries.",
-                        deadline = LocalDate.of(2027, 1, 15),
-                        country = "Germany",
-                        flagRes = R.drawable.flag_de_ic
+                        title = "CAPES",
+                        description = ScholarshipUi.LocalizedTextUi(
+                            en = "Scholarships in Brazil",
+                            es = "Becas en Brasil",
+                            ru = "Стипендии в Бразилии"
+                        ),
+                        deadline = LocalDate.of(2027, 7, 20),
+                        country = "Brazil",
+                        flagRes = R.drawable.flag_br_ic,
+                        url = "https://www.gov.br/capes/"
+                    ),
+                    ScholarshipUi(
+                        id = 3,
+                        title = "MAEC-AECID",
+                        description = ScholarshipUi.LocalizedTextUi(
+                            en = "Scholarships in Spain",
+                            es = "Becas en España",
+                            ru = "Стипендии в Испании"
+                        ),
+                        deadline = LocalDate.of(2027, 9, 1),
+                        country = "Spain",
+                        flagRes = R.drawable.flag_es_ic,
+                        url = "https://www.aecid.es/"
                     )
                 )
             ),

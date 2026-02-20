@@ -78,7 +78,7 @@ fun ScholarshipCard(
                         scholarship.deadline.format(deadlineFormatter)
                     ),
                     style = typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = colors.onSurfaceVariant
                 )
             }
         }
@@ -93,12 +93,17 @@ private fun ScholarshipCardPreview() {
     NoBordersAbroadTheme {
         ScholarshipCard(
             scholarship = ScholarshipUi(
-                id = 1,
-                title = "Fulbright",
-                description = "Study in the US",
-                deadline = LocalDate.of(2027, 4, 17),
-                country = "United States",
-                flagRes = R.drawable.flag_us_ic
+                id = 3,
+                title = "MAEC-AECID",
+                description = ScholarshipUi.LocalizedTextUi(
+                    en = "Scholarships in Spain",
+                    es = "Becas en España",
+                    ru = "Стипендии в Испании"
+                ),
+                deadline = LocalDate.of(2027, 9, 1),
+                country = "Spain",
+                flagRes = R.drawable.flag_es_ic,
+                url = "https://www.aecid.es/"
             ),
             onClick = {}
         )

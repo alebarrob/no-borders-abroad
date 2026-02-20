@@ -58,6 +58,8 @@ fun NoBordersAbroadApp() {
                         date.format(formatter)
                     }
 
+                    is ScholarshipDetails -> current.scholarshipTitle
+
                     else -> ""
                 },
                 canNavigateBack = backStack.size > 1,
@@ -82,8 +84,13 @@ fun NoBordersAbroadApp() {
                     onNavigateToScholarshipsByDayScreen = { dateIso ->
                         backStack.add(ScholarshipsByDay(dateIso = dateIso))
                     },
-                    onNavigateToScholarshipDetailsScreen = { id ->
-                        backStack.add(ScholarshipDetails(id = id))
+                    onNavigateToScholarshipDetailsScreen = { id, title ->
+                        backStack.add(
+                            ScholarshipDetails(
+                                scholarshipId = id,
+                                scholarshipTitle = title
+                            )
+                        )
                     }
                 )
             }

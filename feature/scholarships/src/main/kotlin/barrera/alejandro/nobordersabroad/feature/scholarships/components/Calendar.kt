@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -194,13 +193,14 @@ private fun CalendarDaysGrid(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 week.forEach { cell ->
+                    val hasScholarships = cell.enabled && cell.date in markedDays
+
                     DayCell(
                         cell = cell,
                         isToday = cell.enabled && cell.date == today,
-                        hasDot = cell.enabled && cell.date in markedDays,
-                        onClick = {
-                            if (cell.enabled && cell.date in markedDays) onDaySelected(cell.date)
-                        },
+                        hasDot = hasScholarships,
+                        isClickable = hasScholarships,
+                        onClick = { onDaySelected(cell.date) },
                         locale = locale
                     )
                 }
@@ -214,6 +214,7 @@ private fun DayCell(
     cell: DayCell,
     isToday: Boolean,
     hasDot: Boolean,
+    isClickable: Boolean,
     onClick: () -> Unit,
     locale: Locale,
     modifier: Modifier = Modifier
@@ -242,11 +243,10 @@ private fun DayCell(
             .wrapContentHeight()
             .clearAndSetSemantics {
                 this.contentDescription = contentDescription
-                role = Role.Button
-                if (!cell.enabled) disabled()
+                if (isClickable) role = Role.Button else disabled()
             }
             .clickable(
-                enabled = cell.enabled,
+                enabled = isClickable,
                 onClick = onClick
             ),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -336,15 +336,13 @@ private fun CalendarPreview() {
     )
 
     NoBordersAbroadTheme {
-        Surface(color = MaterialTheme.colorScheme.background) {
-            Calendar(
-                yearMonth = YearMonth.of(2026, 2),
-                markedDays = markedDays,
-                onPreviousMonthClicked = {},
-                onNextMonthClicked = {},
-                onDaySelected = {},
-                today = today
-            )
-        }
+        Calendar(
+            yearMonth = YearMonth.of(2026, 2),
+            markedDays = markedDays,
+            onPreviousMonthClicked = {},
+            onNextMonthClicked = {},
+            onDaySelected = {},
+            today = today
+        )
     }
 }

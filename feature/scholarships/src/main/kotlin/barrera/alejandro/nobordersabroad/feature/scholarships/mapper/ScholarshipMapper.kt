@@ -10,10 +10,15 @@ fun Scholarship.toScholarshipUi(
 ): ScholarshipUi = ScholarshipUi(
     id = id,
     title = title,
-    description = description,
+    description = ScholarshipUi.LocalizedTextUi(
+        en = description.en,
+        es = description.es,
+        ru = description.ru
+    ),
     deadline = deadline,
     country = getCountry(countryCode, displayLocale),
-    flagRes = getFlagRes(countryCode)
+    flagRes = getFlagRes(countryCode),
+    url = url
 )
 
 private fun getCountry(

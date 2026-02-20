@@ -6,10 +6,12 @@ import androidx.navigation3.runtime.NavKey
 import barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day.ScholarshipsByDeadlineDayScreen
 import barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day.ScholarshipsByDeadlineDayViewModel
 import barrera.alejandro.nobordersabroad.feature.scholarships.calendar.ScholarshipCalendarScreen
+import barrera.alejandro.nobordersabroad.feature.scholarships.details.ScholarshipDetailsScreen
+import barrera.alejandro.nobordersabroad.feature.scholarships.details.ScholarshipDetailsViewModel
 
 fun EntryProviderScope<NavKey>.scholarshipsEntryBuilder(
     onNavigateToScholarshipsByDayScreen: (String) -> Unit,
-    onNavigateToScholarshipDetailsScreen: (Int) -> Unit
+    onNavigateToScholarshipDetailsScreen: (Int, String) -> Unit
 ) {
     entry<ScholarshipCalendar> {
         ScholarshipCalendarScreen(
@@ -29,6 +31,10 @@ fun EntryProviderScope<NavKey>.scholarshipsEntryBuilder(
     }
 
     entry<ScholarshipDetails> { key ->
-        // ScholarshipDetailsScreen(id = key.id)
+        val viewModel = hiltViewModel<ScholarshipDetailsViewModel, ScholarshipDetailsViewModel.Factory> { factory ->
+            factory.create(key.scholarshipId)
+        }
+
+        ScholarshipDetailsScreen(viewModel = viewModel)
     }
 }

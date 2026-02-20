@@ -7,4 +7,6 @@
     <string name="retry">Reintentar</string>
     <string name="deadline_until">Fecha límite hasta %1$s</string>
     <string name="scholarship_title_with_country">%1$s en %2$s</string>
+    <string name="description_title">Descripción</string>
+    <string name="view_application_details">Ver detalles de la solicitud</string>
 </resources>

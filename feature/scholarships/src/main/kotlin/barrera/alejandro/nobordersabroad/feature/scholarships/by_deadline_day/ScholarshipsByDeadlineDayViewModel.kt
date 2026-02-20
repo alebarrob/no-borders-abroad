@@ -40,7 +40,9 @@ class ScholarshipsByDeadlineDayViewModel @AssistedInject constructor(
             getScholarshipsByDeadlineDay(date = LocalDate.parse(dateIso))
                 .map<List<Scholarship>, ScholarshipsByDeadlineDayState> { scholarships ->
                     ScholarshipsByDeadlineDayState.Success(
-                        scholarships = scholarships.map { it.toScholarshipUi() }
+                        scholarships = scholarships.map { scholarship ->
+                            scholarship.toScholarshipUi()
+                        }
                     )
                 }
                 .onStart { emit(ScholarshipsByDeadlineDayState.Loading) }
@@ -58,7 +60,8 @@ class ScholarshipsByDeadlineDayViewModel @AssistedInject constructor(
                 viewModelScope.launch {
                     _uiEvent.emit(
                         ScholarshipsByDeadlineDayUiEvent.NavigateToScholarshipDetailsScreen(
-                            id = event.id
+                            id = event.id,
+                            title = event.title
                         )
                     )
                 }

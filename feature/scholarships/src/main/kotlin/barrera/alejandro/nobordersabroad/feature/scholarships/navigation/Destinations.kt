@@ -10,4 +10,7 @@ data object ScholarshipCalendar : NavKey
 data class ScholarshipsByDay(val dateIso: String) : NavKey
 
 @Serializable
-data class ScholarshipDetails(val id: Int) : NavKey
+data class ScholarshipDetails(
+    val scholarshipId: Int,
+    val scholarshipTitle: String
+) : NavKey

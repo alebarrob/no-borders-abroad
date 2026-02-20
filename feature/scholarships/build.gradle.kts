@@ -14,4 +14,5 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:di"))
     implementation(project(":core:ui"))
+    implementation(libs.androidx.lifecycle.runtime.compose)
 }

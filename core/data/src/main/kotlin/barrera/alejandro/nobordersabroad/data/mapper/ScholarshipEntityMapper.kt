@@ -9,6 +9,11 @@ fun ScholarshipEntity.toScholarship(): Scholarship =
         id = id,
         title = title,
         countryCode = countryCode.uppercase(),
-        description = description,
-        deadline = LocalDate.ofEpochDay(deadlineEpochDay)
+        description = Scholarship.LocalizedText(
+            en = descriptionEn,
+            es = descriptionEs,
+            ru = descriptionRu
+        ),
+        deadline = LocalDate.ofEpochDay(deadlineEpochDay),
+        url = url
     )
