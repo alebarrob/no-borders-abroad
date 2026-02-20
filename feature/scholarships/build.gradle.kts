@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.nobordersabroad.feature)
+    alias(libs.plugins.nobordersabroad.feature.navigation)
     alias(libs.plugins.nobordersabroad.android.compose)
     alias(libs.plugins.nobordersabroad.hilt)
     alias(libs.plugins.nobordersabroad.unit.tests)
@@ -12,5 +12,7 @@ android {
 
 dependencies {
     implementation(project(":core:domain"))
-    implementation(libs.androidx.hilt.navigation.compose)
+    implementation(project(":core:di"))
+    implementation(project(":core:ui"))
+    implementation(libs.androidx.lifecycle.runtime.compose)
 }

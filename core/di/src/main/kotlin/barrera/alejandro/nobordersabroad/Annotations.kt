@@ -1,4 +1,4 @@
-package barrera.alejandro.nobordersabroad.utils
+package barrera.alejandro.nobordersabroad
 
 import javax.inject.Qualifier
 

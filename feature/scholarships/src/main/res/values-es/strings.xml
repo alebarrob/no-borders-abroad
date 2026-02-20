@@ -1,0 +1,12 @@
+<resources>
+    <string name="calendar_previous_month_description">Mes anterior</string>
+    <string name="calendar_next_month_description">Mes siguiente</string>
+    <string name="calendar_today">hoy</string>
+    <string name="calendar_has_scholarships">tiene becas</string>
+    <string name="error_message">Algo salió mal</string>
+    <string name="retry">Reintentar</string>
+    <string name="deadline_until">Fecha límite hasta %1$s</string>
+    <string name="scholarship_title_with_country">%1$s en %2$s</string>
+    <string name="description_title">Descripción</string>
+    <string name="view_application_details">Ver detalles de la solicitud</string>
+</resources>

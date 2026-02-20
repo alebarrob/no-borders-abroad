@@ -32,4 +32,5 @@ android {
 
 dependencies {
     implementation(project(":feature:scholarships"))
+    implementation(project(":core:ui"))
 }

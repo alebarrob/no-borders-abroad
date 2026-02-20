@@ -1,11 +1,18 @@
 package barrera.alejandro.nobordersabroad.domain.model
 
-import kotlinx.datetime.LocalDate
+import java.time.LocalDate
 
 data class Scholarship(
-    val id: Long,
+    val id: Int,
     val title: String,
     val countryCode: String,
-    val description: String,
-    val deadline: LocalDate
-)
+    val description: LocalizedText,
+    val deadline: LocalDate,
+    val url: String
+) {
+    data class LocalizedText(
+        val en: String,
+        val es: String,
+        val ru: String
+    )
+}

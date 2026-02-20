@@ -1,6 +1,6 @@
 package barrera.alejandro.nobordersabroad.di
 
-import barrera.alejandro.nobordersabroad.utils.IoDispatcher
+import barrera.alejandro.nobordersabroad.IoDispatcher
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

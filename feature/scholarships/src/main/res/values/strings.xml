@@ -1,0 +1,12 @@
+<resources>
+    <string name="calendar_previous_month_description">Previous month</string>
+    <string name="calendar_next_month_description">Next month</string>
+    <string name="calendar_today">today</string>
+    <string name="calendar_has_scholarships">has scholarships</string>
+    <string name="error_message">Something went wrong</string>
+    <string name="retry">Retry</string>
+    <string name="deadline_until">Deadline until %1$s</string>
+    <string name="scholarship_title_with_country">%1$s in %2$s</string>
+    <string name="description_title">Description</string>
+    <string name="view_application_details">View application details</string>
+</resources>

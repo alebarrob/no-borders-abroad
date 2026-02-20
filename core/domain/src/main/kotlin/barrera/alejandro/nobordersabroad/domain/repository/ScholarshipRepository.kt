@@ -2,7 +2,7 @@ package barrera.alejandro.nobordersabroad.domain.repository
 
 import barrera.alejandro.nobordersabroad.domain.model.Scholarship
 import kotlinx.coroutines.flow.Flow
-import kotlinx.datetime.LocalDate
+import java.time.LocalDate
 
 interface ScholarshipRepository {
     fun getScholarshipsByDeadlineBetween(
@@ -10,5 +10,5 @@ interface ScholarshipRepository {
         end: LocalDate
     ): Flow<List<Scholarship>>
 
-    fun getScholarshipById(id: Long): Flow<Scholarship?>
+    fun getScholarshipById(id: Int): Flow<Scholarship?>
 }

@@ -8,7 +8,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import kotlinx.datetime.LocalDate
+import java.time.LocalDate
 
 class DefaultScholarshipRepository(
     private val dao: ScholarshipDao,
@@ -19,8 +19,8 @@ class DefaultScholarshipRepository(
         start: LocalDate,
         end: LocalDate
     ): Flow<List<Scholarship>> {
-        val startEpoch = start.toEpochDays()
-        val endEpoch = end.toEpochDays()
+        val startEpoch = start.toEpochDay()
+        val endEpoch = end.toEpochDay()
 
         return dao.getScholarshipsByDeadlineBetween(startEpoch, endEpoch)
             .map { scholarshipEntities ->
@@ -31,7 +31,7 @@ class DefaultScholarshipRepository(
             .flowOn(context = dispatcher)
     }
 
-    override fun getScholarshipById(id: Long): Flow<Scholarship?> = dao.getScholarshipById(id)
+    override fun getScholarshipById(id: Int): Flow<Scholarship?> = dao.getScholarshipById(id)
         .map { scholarshipEntity ->
             scholarshipEntity?.toScholarship()
         }

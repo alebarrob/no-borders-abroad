@@ -22,6 +22,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                 compileOptions {
                     sourceCompatibility = JavaVersion.VERSION_17
                     targetCompatibility = JavaVersion.VERSION_17
+                    isCoreLibraryDesugaringEnabled = true
                 }
             }
 
@@ -36,6 +37,22 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             dependencies.add(
                 "implementation",
                 libs.findLibrary("androidx-activity-compose").orElseThrow().get()
+            )
+            dependencies.add(
+                "implementation",
+                libs.findLibrary("androidx-navigation3-runtime").orElseThrow().get()
+            )
+            dependencies.add(
+                "implementation",
+                libs.findLibrary("androidx-navigation3-ui").orElseThrow().get()
+            )
+            dependencies.add(
+                "implementation",
+                libs.findLibrary("androidx-lifecycle-viewmodel-navigation3").orElseThrow().get()
+            )
+            dependencies.add(
+                "coreLibraryDesugaring",
+                libs.findLibrary("desugar-jdk-libs").get()
             )
         }
     }
