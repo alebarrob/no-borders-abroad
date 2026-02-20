@@ -20,6 +20,9 @@ nav3 = "1.0.1"
 lifecycleViewmodelNav3 = "2.10.0"
 kotlinxSerializationCore = "1.10.0"
 lifecycleRuntimeCompose = "2.10.0"
+firebase = "4.4.4"
+firebase-bom = "34.9.0"
+firebase-crashlytics = "3.0.6"
 
 [libraries]
 # AndroidX core / lifecycle
@@ -61,6 +64,11 @@ androidx-lifecycle-viewmodel-navigation3 = { group = "androidx.lifecycle", name 
 # Desugar
 desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 
+# Firebase
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebase-bom" }
+firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
+firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics" }
+
 # Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -84,6 +92,8 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 room = { id = "androidx.room", version.ref = "room" }
 serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+firebase = { id = "com.google.gms.google-services", version.ref = "firebase" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebase-crashlytics" }
 
 # Convention plugins (defined in build-logic)
 nobordersabroad-android-room = { id = "nobordersabroad.android.room" }

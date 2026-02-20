@@ -10,6 +10,8 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply("com.android.application")
+            pluginManager.apply("com.google.gms.google-services")
+            pluginManager.apply("com.google.firebase.crashlytics")
 
             extensions.findByType(ApplicationExtension::class.java)?.apply {
                 compileSdk = 36
@@ -25,6 +27,11 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                     isCoreLibraryDesugaringEnabled = true
                 }
             }
+
+            val firebaseBom = libs.findLibrary("firebase-bom").orElseThrow().get()
+            val firebasePlatform = dependencies.platform(firebaseBom)
+
+            dependencies.add("implementation", firebasePlatform)
 
             dependencies.add(
                 "implementation",
@@ -49,6 +56,14 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             dependencies.add(
                 "implementation",
                 libs.findLibrary("androidx-lifecycle-viewmodel-navigation3").orElseThrow().get()
+            )
+            dependencies.add(
+                "implementation",
+                libs.findLibrary("firebase-analytics").orElseThrow().get()
+            )
+            dependencies.add(
+                "implementation",
+                libs.findLibrary("firebase-crashlytics").orElseThrow().get()
             )
             dependencies.add(
                 "coreLibraryDesugaring",

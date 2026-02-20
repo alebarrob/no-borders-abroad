@@ -11,4 +11,5 @@ android {
 
 dependencies {
     implementation(project(":core:domain"))
+    implementation(platform(libs.firebase.bom))
 }
