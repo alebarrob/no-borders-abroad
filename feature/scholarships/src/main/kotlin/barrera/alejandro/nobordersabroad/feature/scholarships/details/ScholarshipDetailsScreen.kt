@@ -162,7 +162,7 @@ fun ScholarshipDetailsScreenPreview() {
         ScholarshipDetailsScreen(
             state = ScholarshipDetailsState.Success(
                 scholarship = ScholarshipUi(
-                    id = 1,
+                    id = "fullbright_us_2027",
                     title = "Fulbright",
                     description = ScholarshipUi.LocalizedTextUi(
                         en = "Study in the US",

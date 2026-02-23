@@ -11,7 +11,7 @@ import barrera.alejandro.nobordersabroad.feature.scholarships.details.Scholarshi
 
 fun EntryProviderScope<NavKey>.scholarshipsEntryBuilder(
     onNavigateToScholarshipsByDayScreen: (String) -> Unit,
-    onNavigateToScholarshipDetailsScreen: (Int, String) -> Unit
+    onNavigateToScholarshipDetailsScreen: (String, String) -> Unit
 ) {
     entry<ScholarshipCalendar> {
         ScholarshipCalendarScreen(

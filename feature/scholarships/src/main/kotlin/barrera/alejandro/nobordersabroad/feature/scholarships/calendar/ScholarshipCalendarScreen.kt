@@ -77,7 +77,7 @@ fun CalendarScreenPreview() {
                 yearMonth = YearMonth.of(2026, 7),
                 scholarships = listOf(
                     ScholarshipUi(
-                        id = 1,
+                        id = "fullbright_us_2027",
                         title = "Fulbright",
                         description = ScholarshipUi.LocalizedTextUi(
                             en = "Study in the US",
@@ -90,7 +90,7 @@ fun CalendarScreenPreview() {
                         url = "https://fulbrightprogram.org/"
                     ),
                     ScholarshipUi(
-                        id = 2,
+                        id = "capes_br_2027",
                         title = "CAPES",
                         description = ScholarshipUi.LocalizedTextUi(
                             en = "Scholarships in Brazil",
@@ -103,7 +103,7 @@ fun CalendarScreenPreview() {
                         url = "https://www.gov.br/capes/"
                     ),
                     ScholarshipUi(
-                        id = 3,
+                        id = "aecid_es_2027",
                         title = "MAEC-AECID",
                         description = ScholarshipUi.LocalizedTextUi(
                             en = "Scholarships in Spain",

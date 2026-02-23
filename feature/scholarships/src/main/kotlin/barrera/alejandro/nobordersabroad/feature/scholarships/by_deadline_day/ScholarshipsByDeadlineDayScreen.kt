@@ -26,7 +26,7 @@ import java.time.LocalDate
 @Composable
 fun ScholarshipsByDeadlineDayScreen(
     viewModel: ScholarshipsByDeadlineDayViewModel,
-    onNavigateToScholarshipDetailsScreen: (Int, String) -> Unit
+    onNavigateToScholarshipDetailsScreen: (String, String) -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -84,7 +84,7 @@ fun ScholarshipsByDeadlineDayScreen(
 @Composable
 private fun ScholarshipsByDeadlineDayList(
     scholarships: List<ScholarshipUi>,
-    onScholarshipClick: (Int, String) -> Unit,
+    onScholarshipClick: (String, String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val dimensions = LocalDimensions.current
@@ -120,7 +120,7 @@ fun ScholarshipsByDeadlineDayScreenPreview() {
             state = ScholarshipsByDeadlineDayState.Success(
                 scholarships = listOf(
                     ScholarshipUi(
-                        id = 1,
+                        id = "fullbright_us_2027",
                         title = "Fulbright",
                         description = ScholarshipUi.LocalizedTextUi(
                             en = "Study in the US",
@@ -133,7 +133,7 @@ fun ScholarshipsByDeadlineDayScreenPreview() {
                         url = "https://fulbrightprogram.org/"
                     ),
                     ScholarshipUi(
-                        id = 2,
+                        id = "capes_br_2027",
                         title = "CAPES",
                         description = ScholarshipUi.LocalizedTextUi(
                             en = "Scholarships in Brazil",
@@ -146,7 +146,7 @@ fun ScholarshipsByDeadlineDayScreenPreview() {
                         url = "https://www.gov.br/capes/"
                     ),
                     ScholarshipUi(
-                        id = 3,
+                        id = "aecid_es_2027",
                         title = "MAEC-AECID",
                         description = ScholarshipUi.LocalizedTextUi(
                             en = "Scholarships in Spain",

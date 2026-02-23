@@ -1,6 +1,6 @@
-package barrera.alejandro.nobordersabroad.data.mapper
+package barrera.alejandro.nobordersabroad.data.local.mapper
 
-import barrera.alejandro.nobordersabroad.data.entity.ScholarshipEntity
+import barrera.alejandro.nobordersabroad.data.local.entity.ScholarshipEntity
 import barrera.alejandro.nobordersabroad.domain.model.Scholarship
 import java.time.LocalDate
 
