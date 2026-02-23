@@ -93,7 +93,7 @@ private fun ScholarshipCardPreview() {
     NoBordersAbroadTheme {
         ScholarshipCard(
             scholarship = ScholarshipUi(
-                id = 3,
+                id = "aecid_es_2027",
                 title = "MAEC-AECID",
                 description = ScholarshipUi.LocalizedTextUi(
                     en = "Scholarships in Spain",

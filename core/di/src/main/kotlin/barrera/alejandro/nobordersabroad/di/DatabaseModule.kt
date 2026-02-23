@@ -2,7 +2,7 @@ package barrera.alejandro.nobordersabroad.di
 
 import android.content.Context
 import androidx.room.Room
-import barrera.alejandro.nobordersabroad.data.database.NoBordersAbroadDatabase
+import barrera.alejandro.nobordersabroad.data.local.database.NoBordersAbroadDatabase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -21,7 +21,5 @@ object DatabaseModule {
         context,
         NoBordersAbroadDatabase::class.java,
         NoBordersAbroadDatabase.NAME
-    ).createFromAsset(databaseFilePath = "no_borders_abroad_database.db")
-        .fallbackToDestructiveMigration(dropAllTables = true)
-        .build()
+    ).build()
 }

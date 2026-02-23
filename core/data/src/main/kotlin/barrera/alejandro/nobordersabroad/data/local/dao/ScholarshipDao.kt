@@ -1,8 +1,9 @@
-package barrera.alejandro.nobordersabroad.data.dao
+package barrera.alejandro.nobordersabroad.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Query
-import barrera.alejandro.nobordersabroad.data.entity.ScholarshipEntity
+import androidx.room.Upsert
+import barrera.alejandro.nobordersabroad.data.local.entity.ScholarshipEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -19,5 +20,8 @@ interface ScholarshipDao {
     ): Flow<List<ScholarshipEntity>>
 
     @Query("SELECT * FROM scholarships WHERE id = :id LIMIT 1")
-    fun getScholarshipById(id: Int): Flow<ScholarshipEntity?>
+    fun getScholarshipById(id: String): Flow<ScholarshipEntity?>
+
+    @Upsert
+    suspend fun upsertScholarships(scholarships: List<ScholarshipEntity>)
 }

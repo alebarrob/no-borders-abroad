@@ -1,9 +1,9 @@
-package barrera.alejandro.nobordersabroad.data.database
+package barrera.alejandro.nobordersabroad.data.local.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import barrera.alejandro.nobordersabroad.data.dao.ScholarshipDao
-import barrera.alejandro.nobordersabroad.data.entity.ScholarshipEntity
+import barrera.alejandro.nobordersabroad.data.local.dao.ScholarshipDao
+import barrera.alejandro.nobordersabroad.data.local.entity.ScholarshipEntity
 
 @Database(
     entities = [ScholarshipEntity::class],

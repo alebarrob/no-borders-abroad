@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel(assistedFactory = ScholarshipDetailsViewModel.Factory::class)
 class ScholarshipDetailsViewModel @AssistedInject constructor(
     private val getScholarshipDetails: GetScholarshipDetails,
-    @Assisted private val id: Int
+    @Assisted private val id: String
 ) : ViewModel() {
     private val refreshTrigger = MutableStateFlow(0)
 
@@ -72,6 +72,6 @@ class ScholarshipDetailsViewModel @AssistedInject constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(id: Int): ScholarshipDetailsViewModel
+        fun create(id: String): ScholarshipDetailsViewModel
     }
 }

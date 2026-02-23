@@ -11,6 +11,6 @@ data class ScholarshipsByDay(val dateIso: String) : NavKey
 
 @Serializable
 data class ScholarshipDetails(
-    val scholarshipId: Int,
+    val scholarshipId: String,
     val scholarshipTitle: String
 ) : NavKey

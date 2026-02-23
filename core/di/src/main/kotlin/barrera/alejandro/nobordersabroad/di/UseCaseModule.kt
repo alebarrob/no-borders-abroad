@@ -4,30 +4,33 @@ import barrera.alejandro.nobordersabroad.domain.repository.ScholarshipRepository
 import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipDetails
 import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipsByDeadlineDay
 import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipsByDeadlineMonth
+import barrera.alejandro.nobordersabroad.domain.use_case.SyncScholarships
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.components.ViewModelComponent
-import dagger.hilt.android.scopes.ViewModelScoped
+import dagger.hilt.components.SingletonComponent
 
 @Module
-@InstallIn(ViewModelComponent::class)
+@InstallIn(SingletonComponent::class)
 object UseCaseModule {
+
     @Provides
-    @ViewModelScoped
     fun provideGetScholarshipDetails(
         repository: ScholarshipRepository
-    ): GetScholarshipDetails = GetScholarshipDetails(repository = repository)
+    ): GetScholarshipDetails = GetScholarshipDetails(repository)
 
     @Provides
-    @ViewModelScoped
     fun provideGetScholarshipsByDeadlineMonth(
         repository: ScholarshipRepository
-    ): GetScholarshipsByDeadlineMonth = GetScholarshipsByDeadlineMonth(repository = repository)
+    ): GetScholarshipsByDeadlineMonth = GetScholarshipsByDeadlineMonth(repository)
 
     @Provides
-    @ViewModelScoped
     fun provideGetScholarshipsByDeadlineDay(
         repository: ScholarshipRepository
-    ): GetScholarshipsByDeadlineDay = GetScholarshipsByDeadlineDay(repository = repository)
+    ): GetScholarshipsByDeadlineDay = GetScholarshipsByDeadlineDay(repository)
+
+    @Provides
+    fun provideSyncScholarships(
+        repository: ScholarshipRepository
+    ): SyncScholarships = SyncScholarships(repository)
 }
