@@ -1,7 +1,7 @@
 package barrera.alejandro.nobordersabroad.di
 
-import barrera.alejandro.nobordersabroad.data.dao.ScholarshipDao
-import barrera.alejandro.nobordersabroad.data.database.NoBordersAbroadDatabase
+import barrera.alejandro.nobordersabroad.data.local.dao.ScholarshipDao
+import barrera.alejandro.nobordersabroad.data.local.database.NoBordersAbroadDatabase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
