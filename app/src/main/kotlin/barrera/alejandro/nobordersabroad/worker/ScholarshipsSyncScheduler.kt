@@ -30,14 +30,6 @@ class ScholarshipsSyncScheduler @Inject constructor(
             oneTime
         )
 
-        val wm = WorkManager.getInstance(context)
-
-        wm.enqueueUniqueWork(WORK_SYNC_NOW, ExistingWorkPolicy.KEEP, oneTime)
-
-        wm.getWorkInfosForUniqueWork(WORK_SYNC_NOW).get().forEach {
-            android.util.Log.d("SYNC", "NOW work state=${it.state} id=${it.id} tags=${it.tags}")
-        }
-
         val periodic = PeriodicWorkRequestBuilder<SyncScholarshipsWorker>(
             SYNC_REPEAT_HOURS, TimeUnit.HOURS
         )
