@@ -72,5 +72,10 @@ gradlePlugin {
             id = "nobordersabroad.android.tests"
             implementationClass = "barrera.alejandro.nobordersabroad.buildlogic.convention.AndroidTestsConventionPlugin"
         }
+
+        register("dataStore") {
+            id = "nobordersabroad.android.data.store"
+            implementationClass = "barrera.alejandro.nobordersabroad.buildlogic.convention.AndroidDataStoreConventionPlugin"
+        }
     }
 }
