@@ -129,7 +129,7 @@ fun ScholarshipsByDeadlineDayScreenPreview() {
                         id = "capes_br_2027",
                         title = "CAPES",
                         countries = listOf("United States"),
-                        flagRes = R.drawable.flag_br_ic,
+                        flagRes = R.drawable.flag_us_ic,
                         deadline = LocalDate.of(2027, 7, 20)
                     ),
                     ScholarshipItemUi(
