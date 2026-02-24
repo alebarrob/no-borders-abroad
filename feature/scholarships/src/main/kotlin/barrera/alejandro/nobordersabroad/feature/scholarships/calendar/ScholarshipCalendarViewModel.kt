@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import barrera.alejandro.nobordersabroad.domain.model.Scholarship
 import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipsByDeadlineMonth
-import barrera.alejandro.nobordersabroad.feature.scholarships.mapper.toScholarshipUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -41,9 +40,11 @@ class ScholarshipCalendarViewModel @Inject constructor(
                     .map<List<Scholarship>, ScholarshipCalendarState> { scholarships ->
                         ScholarshipCalendarState.Success(
                             yearMonth = yearMonth,
-                            scholarships = scholarships.map { scholarship ->
-                                scholarship.toScholarshipUi()
-                            }
+                            scholarshipDeadlines = scholarships
+                                .map { scholarship ->
+                                    scholarship.deadline
+                                }
+                                .toSet()
                         )
                     }
                     .onStart { emit(value = ScholarshipCalendarState.Loading) }

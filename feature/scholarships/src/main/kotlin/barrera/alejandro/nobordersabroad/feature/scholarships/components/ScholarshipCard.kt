@@ -21,7 +21,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import barrera.alejandro.nobordersabroad.feature.scholarships.R
-import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipUi
+import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipItemUi
 import barrera.alejandro.nobordersabroad.ui.theme.LocalDimensions
 import barrera.alejandro.nobordersabroad.ui.theme.NoBordersAbroadTheme
 import java.time.LocalDate
@@ -29,7 +29,7 @@ import java.time.format.DateTimeFormatter
 
 @Composable
 fun ScholarshipCard(
-    scholarship: ScholarshipUi,
+    scholarship: ScholarshipItemUi,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -92,18 +92,12 @@ private const val DEADLINE_DATE_PATTERN = "MMMM d"
 private fun ScholarshipCardPreview() {
     NoBordersAbroadTheme {
         ScholarshipCard(
-            scholarship = ScholarshipUi(
+            scholarship = ScholarshipItemUi(
                 id = "aecid_es_2027",
                 title = "MAEC-AECID",
-                description = ScholarshipUi.LocalizedTextUi(
-                    en = "Scholarships in Spain",
-                    es = "Becas en España",
-                    ru = "Стипендии в Испании"
-                ),
-                deadline = LocalDate.of(2027, 9, 1),
                 country = "Spain",
                 flagRes = R.drawable.flag_es_ic,
-                url = "https://www.aecid.es/"
+                deadline = LocalDate.of(2027, 9, 1)
             ),
             onClick = {}
         )

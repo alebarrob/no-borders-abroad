@@ -7,9 +7,27 @@ import java.time.LocalDate
 fun ScholarshipDto.toScholarshipEntity(): ScholarshipEntity = ScholarshipEntity(
     id = id,
     title = title,
-    descriptionEn = descriptionEn,
-    descriptionEs = descriptionEs,
-    descriptionRu = descriptionRu,
+
+    universityEn = university.en,
+    universityEs = university.es,
+    universityRu = university.ru,
+
+    fieldsOfStudyEn = fieldsOfStudy.en,
+    fieldsOfStudyEs = fieldsOfStudy.es,
+    fieldsOfStudyRu = fieldsOfStudy.ru,
+
+    studyLanguagesEn = studyLanguages.en,
+    studyLanguagesEs = studyLanguages.es,
+    studyLanguagesRu = studyLanguages.ru,
+
+    fundingEn = funding.en,
+    fundingEs = funding.es,
+    fundingRu = funding.ru,
+
+    descriptionEn = description.en,
+    descriptionEs = description.es,
+    descriptionRu = description.ru,
+
     countryCode = countryCode,
     deadlineEpochDay = LocalDate.parse(deadlineIso).toEpochDay(),
     url = url,

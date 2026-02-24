@@ -1,6 +1,6 @@
 package barrera.alejandro.nobordersabroad.feature.scholarships.calendar
 
-import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipUi
+import java.time.LocalDate
 import java.time.YearMonth
 
 sealed interface ScholarshipCalendarState {
@@ -8,7 +8,7 @@ sealed interface ScholarshipCalendarState {
 
     data class Success(
         val yearMonth: YearMonth,
-        val scholarships: List<ScholarshipUi>
+        val scholarshipDeadlines: Set<LocalDate>
     ) : ScholarshipCalendarState
 
     data object Failure : ScholarshipCalendarState

@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import barrera.alejandro.nobordersabroad.domain.model.Scholarship
 import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipsByDeadlineDay
-import barrera.alejandro.nobordersabroad.feature.scholarships.mapper.toScholarshipUi
+import barrera.alejandro.nobordersabroad.feature.scholarships.mapper.toScholarshipItemUi
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -41,7 +41,7 @@ class ScholarshipsByDeadlineDayViewModel @AssistedInject constructor(
                 .map<List<Scholarship>, ScholarshipsByDeadlineDayState> { scholarships ->
                     ScholarshipsByDeadlineDayState.Success(
                         scholarships = scholarships.map { scholarship ->
-                            scholarship.toScholarshipUi()
+                            scholarship.toScholarshipItemUi()
                         }
                     )
                 }

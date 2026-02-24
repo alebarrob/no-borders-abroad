@@ -3,7 +3,7 @@ package barrera.alejandro.nobordersabroad.feature.scholarships.details
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipDetails
-import barrera.alejandro.nobordersabroad.feature.scholarships.mapper.toScholarshipUi
+import barrera.alejandro.nobordersabroad.feature.scholarships.mapper.toScholarshipDetailsUi
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -39,7 +39,7 @@ class ScholarshipDetailsViewModel @AssistedInject constructor(
                 .map { scholarship ->
                     if (scholarship != null) {
                         ScholarshipDetailsState.Success(
-                            scholarship = scholarship.toScholarshipUi()
+                            scholarship = scholarship.toScholarshipDetailsUi()
                         )
                     } else {
                         ScholarshipDetailsState.Failure

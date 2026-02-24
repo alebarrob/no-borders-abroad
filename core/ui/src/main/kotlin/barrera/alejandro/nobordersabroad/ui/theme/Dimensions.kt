@@ -11,7 +11,9 @@ data class Dimensions(
     val medium: Dp = 16.dp,
     val large: Dp = 32.dp,
     val extraLarge: Dp = 52.dp,
-    val huge: Dp = 64.dp
+    val huge: Dp = 64.dp,
+
+    val divider: Dp = (0.5).dp
 )
 
 val LocalDimensions = staticCompositionLocalOf { Dimensions() }
