@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:height="40dp" android:viewportHeight="512" android:viewportWidth="512" android:width="40dp">
+      
+    <path android:fillColor="#f0f0f0" android:pathData="m25.4,144.7c-16.27,33.66 -25.4,71.41 -25.4,111.3s9.13,77.65 25.4,111.3l230.6,22.26 230.6,-22.26c16.27,-33.66 25.4,-71.41 25.4,-111.3s-9.13,-77.65 -25.4,-111.3l-230.6,-22.26z"/>
+      
+    <path android:fillColor="#6da544" android:pathData="m25.41,367.3c41.41,85.63 129.1,144.7 230.59,144.7s189.18,-59.07 230.59,-144.7z"/>
+      
+    <path android:fillColor="#d80027" android:pathData="m25.41,144.7h461.18c-41.41,-85.63 -129.1,-144.7 -230.59,-144.7s-189.18,59.07 -230.59,144.7z"/>
+      
+    <path android:fillColor="#ffda44" android:pathData="m211.48,322.78h89.04v-37.84l-17.81,8.9 -26.71,-26.71 -26.71,26.71 -17.81,-8.9z"/>
+      
+    <path android:fillColor="#ffda44" android:pathData="m160.53,278.26 l4.14,12.75h13.41l-10.85,7.88 4.14,12.75 -10.85,-7.88 -10.85,7.88 4.14,-12.75 -10.85,-7.88h13.41z"/>
+      
+    <path android:fillColor="#ffda44" android:pathData="m173.38,233.74 l4.14,12.75h13.41l-10.85,7.88 4.14,12.75 -10.85,-7.88 -10.85,7.88 4.14,-12.75 -10.85,-7.88h13.41z"/>
+      
+    <path android:fillColor="#ffda44" android:pathData="m210.11,200.35 l4.14,12.75h13.41l-10.85,7.88 4.14,12.75 -10.85,-7.88 -10.85,7.88 4.14,-12.75 -10.85,-7.88h13.41z"/>
+      
+    <path android:fillColor="#ffda44" android:pathData="m351.47,278.26 l-4.14,12.75h-13.41l10.85,7.88 -4.14,12.75 10.85,-7.88 10.85,7.88 -4.14,-12.75 10.85,-7.88h-13.41z"/>
+      
+    <path android:fillColor="#ffda44" android:pathData="m338.62,233.74 l-4.14,12.75h-13.41l10.85,7.88 -4.14,12.75 10.85,-7.88 10.85,7.88 -4.14,-12.75 10.85,-7.88h-13.41z"/>
+      
+    <path android:fillColor="#ffda44" android:pathData="m301.89,200.35 l-4.14,12.75h-13.41l10.85,7.88 -4.14,12.75 10.85,-7.88 10.85,7.88 -4.14,-12.75 10.85,-7.88h-13.41z"/>
+      
+    <path android:fillColor="#ffda44" android:pathData="m256,183.65 l4.14,12.75h13.41l-10.85,7.88 4.14,12.75 -10.85,-7.88 -10.85,7.88 4.14,-12.75 -10.85,-7.88h13.41z"/>
+    
+</vector>
