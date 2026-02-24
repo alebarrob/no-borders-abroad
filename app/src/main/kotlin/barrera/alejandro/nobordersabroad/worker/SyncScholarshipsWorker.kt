@@ -17,10 +17,8 @@ class SyncScholarshipsWorker @AssistedInject constructor(
     private val syncScholarships: SyncScholarships
 ) : CoroutineWorker(appContext, params) {
     override suspend fun doWork(): Result {
-        val maxAttempts = MAX_ATTEMPTS
-
         fun retryOrFail(): Result =
-            if (runAttemptCount >= maxAttempts) Result.failure() else Result.retry()
+            if (runAttemptCount >= MAX_ATTEMPTS) Result.failure() else Result.retry()
 
         return try {
             syncScholarships()

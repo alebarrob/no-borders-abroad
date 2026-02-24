@@ -11,8 +11,10 @@ fun Scholarship.toScholarshipItemUi(
 ): ScholarshipItemUi = ScholarshipItemUi(
     id = id,
     title = title,
-    country = getCountry(countryCode, displayLocale),
-    flagRes = getFlagRes(countryCode),
+    countries = countryCodes.map { countryCode ->
+        getCountry(countryCode, displayLocale)
+    },
+    flagRes = getFlagRes(countryCodes),
     deadline = deadline
 )
 
@@ -21,8 +23,10 @@ fun Scholarship.toScholarshipDetailsUi(
 ): ScholarshipDetailsUi = ScholarshipDetailsUi(
     id = id,
     title = title,
-    country = getCountry(countryCode, displayLocale),
-    flagRes = getFlagRes(countryCode),
+    countries = countryCodes.map { countryCode ->
+        getCountry(countryCode, displayLocale)
+    },
+    flagRes = getFlagRes(countryCodes),
     deadline = deadline,
     university = university,
     fieldsOfStudy = fieldsOfStudy,
@@ -45,12 +49,18 @@ private fun getCountry(
     countryCode
 }
 
-private fun getFlagRes(countryCode: String): Int = when (countryCode) {
-    "ES" -> R.drawable.flag_es_ic
-    "US" -> R.drawable.flag_us_ic
-    "BR" -> R.drawable.flag_br_ic
-    "DE" -> R.drawable.flag_de_ic
-    "FR" -> R.drawable.flag_fr_ic
-    "GB" -> R.drawable.flag_gb_ic
-    else -> R.drawable.flag_default_ic
+private fun getFlagRes(countryCodes: List<String>): Int {
+    if (countryCodes.size != 1) {
+        return R.drawable.flag_default_ic
+    }
+
+    return when (countryCodes.first()) {
+        "ES" -> R.drawable.flag_es_ic
+        "US" -> R.drawable.flag_us_ic
+        "BR" -> R.drawable.flag_br_ic
+        "DE" -> R.drawable.flag_de_ic
+        "FR" -> R.drawable.flag_fr_ic
+        "GB" -> R.drawable.flag_gb_ic
+        else -> R.drawable.flag_default_ic
+    }
 }

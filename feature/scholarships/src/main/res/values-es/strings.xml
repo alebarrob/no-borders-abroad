@@ -13,4 +13,5 @@
     <string name="funding">Financiación</string>
     <string name="description_title">Descripción</string>
     <string name="view_application_details">Ver detalles de la solicitud</string>
+    <string name="and">y</string>
 </resources>

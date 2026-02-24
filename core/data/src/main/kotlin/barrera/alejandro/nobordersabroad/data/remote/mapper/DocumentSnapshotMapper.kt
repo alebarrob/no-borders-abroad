@@ -19,6 +19,29 @@ fun DocumentSnapshot.toScholarshipDto(): ScholarshipDto {
             "Scholarship($docId) missing/invalid '$field' (expected Boolean)"
         }
 
+    fun reqStringList(field: String): List<String> {
+        val raw = requireNotNull(get(field)) {
+            "Scholarship($docId) missing '$field' (expected List<String>)"
+        }
+
+        val list = raw as? List<*>
+            ?: error("Scholarship($docId) '$field' invalid (expected List, got ${raw::class.java.simpleName})")
+
+        require(list.isNotEmpty()) {
+            "Scholarship($docId) '$field' is empty"
+        }
+
+        return list.mapIndexed { index, item ->
+            require(item is String) {
+                "Scholarship($docId) '$field[$index]' invalid (expected String)"
+            }
+            require(item.isNotBlank()) {
+                "Scholarship($docId) '$field[$index]' is blank"
+            }
+            item
+        }
+    }
+
     fun reqTimestamp(field: String): Timestamp =
         requireNotNull(getTimestamp(field)) {
             "Scholarship($docId) missing/invalid '$field' (expected Timestamp)"
@@ -55,7 +78,7 @@ fun DocumentSnapshot.toScholarshipDto(): ScholarshipDto {
     return ScholarshipDto(
         id = docId,
         title = reqString("title"),
-        countryCode = reqString("countryCode"),
+        countryCodes = reqStringList("countryCodes"),
         deadlineIso = reqString("deadlineIso"),
         url = reqString("url"),
         university = reqLocalized("university"),

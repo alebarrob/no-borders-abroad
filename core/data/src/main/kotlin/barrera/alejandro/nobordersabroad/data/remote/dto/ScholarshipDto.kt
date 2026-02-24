@@ -5,7 +5,7 @@ import com.google.firebase.Timestamp
 data class ScholarshipDto(
     val id: String,
     val title: String,
-    val countryCode: String,
+    val countryCodes: List<String>,
     val deadlineIso: String,
     val url: String,
     val university: LocalizedTextDto,

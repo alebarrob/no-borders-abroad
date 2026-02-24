@@ -5,7 +5,7 @@ import java.time.LocalDate
 data class Scholarship(
     val id: String,
     val title: String,
-    val countryCode: String,
+    val countryCodes: List<String>,
     val deadline: LocalDate,
     val url: String,
     val university: String,

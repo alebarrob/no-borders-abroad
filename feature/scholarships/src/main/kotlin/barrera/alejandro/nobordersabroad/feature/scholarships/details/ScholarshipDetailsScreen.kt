@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import barrera.alejandro.nobordersabroad.feature.scholarships.R
 import barrera.alejandro.nobordersabroad.feature.scholarships.components.FailureScreen
 import barrera.alejandro.nobordersabroad.feature.scholarships.components.LoadingScreen
+import barrera.alejandro.nobordersabroad.feature.scholarships.extensions.joinWithConjunction
 import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipDetailsUi
 import barrera.alejandro.nobordersabroad.ui.theme.LocalDimensions
 import barrera.alejandro.nobordersabroad.ui.theme.NoBordersAbroadTheme
@@ -117,7 +118,7 @@ private fun ScholarshipDetailsContent(
         ) {
             ScholarshipHeader(
                 title = scholarship.title,
-                country = scholarship.country,
+                country = scholarship.countries.joinWithConjunction(stringResource(R.string.and)),
                 deadline = scholarship.deadline.format(deadlineFormatter)
             )
 
@@ -260,7 +261,7 @@ fun ScholarshipDetailsScreenPreview() {
                 scholarship = ScholarshipDetailsUi(
                     id = "fullbright_us_2027",
                     title = "Fulbright",
-                    country = "United States",
+                    countries = listOf("United States"),
                     flagRes = R.drawable.flag_us_ic,
                     deadline = LocalDate.of(2027, 4, 17),
                     url = "https://fulbrightprogram.org/",

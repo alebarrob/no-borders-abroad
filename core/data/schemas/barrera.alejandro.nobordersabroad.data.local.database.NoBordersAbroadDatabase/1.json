@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "80cc35aca8baa2b7f2236757ac95f6f5",
+    "identityHash": "fabc026d7d1a8fb8f47ee2408de5d6e9",
     "entities": [
       {
         "tableName": "scholarships",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `universityEn` TEXT NOT NULL, `universityEs` TEXT NOT NULL, `universityRu` TEXT NOT NULL, `fieldsOfStudyEn` TEXT NOT NULL, `fieldsOfStudyEs` TEXT NOT NULL, `fieldsOfStudyRu` TEXT NOT NULL, `studyLanguagesEn` TEXT NOT NULL, `studyLanguagesEs` TEXT NOT NULL, `studyLanguagesRu` TEXT NOT NULL, `fundingEn` TEXT NOT NULL, `fundingEs` TEXT NOT NULL, `fundingRu` TEXT NOT NULL, `descriptionEn` TEXT NOT NULL, `descriptionEs` TEXT NOT NULL, `descriptionRu` TEXT NOT NULL, `countryCode` TEXT NOT NULL, `deadlineEpochDay` INTEGER NOT NULL, `url` TEXT NOT NULL, `isActive` INTEGER NOT NULL, `updatedAtEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `universityEn` TEXT NOT NULL, `universityEs` TEXT NOT NULL, `universityRu` TEXT NOT NULL, `fieldsOfStudyEn` TEXT NOT NULL, `fieldsOfStudyEs` TEXT NOT NULL, `fieldsOfStudyRu` TEXT NOT NULL, `studyLanguagesEn` TEXT NOT NULL, `studyLanguagesEs` TEXT NOT NULL, `studyLanguagesRu` TEXT NOT NULL, `fundingEn` TEXT NOT NULL, `fundingEs` TEXT NOT NULL, `fundingRu` TEXT NOT NULL, `descriptionEn` TEXT NOT NULL, `descriptionEs` TEXT NOT NULL, `descriptionRu` TEXT NOT NULL, `countryCodes` TEXT NOT NULL, `deadlineEpochDay` INTEGER NOT NULL, `url` TEXT NOT NULL, `isActive` INTEGER NOT NULL, `updatedAtEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -111,8 +111,8 @@
             "notNull": true
           },
           {
-            "fieldPath": "countryCode",
-            "columnName": "countryCode",
+            "fieldPath": "countryCodes",
+            "columnName": "countryCodes",
             "affinity": "TEXT",
             "notNull": true
           },
@@ -151,7 +151,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '80cc35aca8baa2b7f2236757ac95f6f5')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fabc026d7d1a8fb8f47ee2408de5d6e9')"
     ]
   }
 }

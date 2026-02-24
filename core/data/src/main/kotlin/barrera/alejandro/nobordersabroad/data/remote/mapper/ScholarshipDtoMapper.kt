@@ -28,7 +28,13 @@ fun ScholarshipDto.toScholarshipEntity(): ScholarshipEntity = ScholarshipEntity(
     descriptionEs = description.es,
     descriptionRu = description.ru,
 
-    countryCode = countryCode,
+    countryCodes = countryCodes
+        .map { code ->
+            code.trim().uppercase()
+        }
+        .distinct()
+        .sorted()
+        .joinToString(","),
     deadlineEpochDay = LocalDate.parse(deadlineIso).toEpochDay(),
     url = url,
     isActive = isActive,
