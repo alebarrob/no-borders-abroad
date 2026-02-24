@@ -2,22 +2,33 @@ package barrera.alejandro.nobordersabroad.feature.scholarships.mapper
 
 import barrera.alejandro.nobordersabroad.domain.model.Scholarship
 import barrera.alejandro.nobordersabroad.feature.scholarships.R
-import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipUi
+import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipDetailsUi
+import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipItemUi
 import java.util.Locale
 
-fun Scholarship.toScholarshipUi(
+fun Scholarship.toScholarshipItemUi(
     displayLocale: Locale = Locale.getDefault()
-): ScholarshipUi = ScholarshipUi(
+): ScholarshipItemUi = ScholarshipItemUi(
     id = id,
     title = title,
-    description = ScholarshipUi.LocalizedTextUi(
-        en = description.en,
-        es = description.es,
-        ru = description.ru
-    ),
-    deadline = deadline,
     country = getCountry(countryCode, displayLocale),
     flagRes = getFlagRes(countryCode),
+    deadline = deadline
+)
+
+fun Scholarship.toScholarshipDetailsUi(
+    displayLocale: Locale = Locale.getDefault()
+): ScholarshipDetailsUi = ScholarshipDetailsUi(
+    id = id,
+    title = title,
+    country = getCountry(countryCode, displayLocale),
+    flagRes = getFlagRes(countryCode),
+    deadline = deadline,
+    university = university,
+    fieldsOfStudy = fieldsOfStudy,
+    studyLanguages = studyLanguages,
+    funding = funding,
+    description = description,
     url = url
 )
 

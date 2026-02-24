@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "b622bccfb8248604d988d43425c767b4",
+    "identityHash": "80cc35aca8baa2b7f2236757ac95f6f5",
     "entities": [
       {
         "tableName": "scholarships",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `descriptionEn` TEXT NOT NULL, `descriptionEs` TEXT NOT NULL, `descriptionRu` TEXT NOT NULL, `countryCode` TEXT NOT NULL, `deadlineEpochDay` INTEGER NOT NULL, `url` TEXT NOT NULL, `isActive` INTEGER NOT NULL, `updatedAtEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `universityEn` TEXT NOT NULL, `universityEs` TEXT NOT NULL, `universityRu` TEXT NOT NULL, `fieldsOfStudyEn` TEXT NOT NULL, `fieldsOfStudyEs` TEXT NOT NULL, `fieldsOfStudyRu` TEXT NOT NULL, `studyLanguagesEn` TEXT NOT NULL, `studyLanguagesEs` TEXT NOT NULL, `studyLanguagesRu` TEXT NOT NULL, `fundingEn` TEXT NOT NULL, `fundingEs` TEXT NOT NULL, `fundingRu` TEXT NOT NULL, `descriptionEn` TEXT NOT NULL, `descriptionEs` TEXT NOT NULL, `descriptionRu` TEXT NOT NULL, `countryCode` TEXT NOT NULL, `deadlineEpochDay` INTEGER NOT NULL, `url` TEXT NOT NULL, `isActive` INTEGER NOT NULL, `updatedAtEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -17,6 +17,78 @@
           {
             "fieldPath": "title",
             "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "universityEn",
+            "columnName": "universityEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "universityEs",
+            "columnName": "universityEs",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "universityRu",
+            "columnName": "universityRu",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fieldsOfStudyEn",
+            "columnName": "fieldsOfStudyEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fieldsOfStudyEs",
+            "columnName": "fieldsOfStudyEs",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fieldsOfStudyRu",
+            "columnName": "fieldsOfStudyRu",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "studyLanguagesEn",
+            "columnName": "studyLanguagesEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "studyLanguagesEs",
+            "columnName": "studyLanguagesEs",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "studyLanguagesRu",
+            "columnName": "studyLanguagesRu",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fundingEn",
+            "columnName": "fundingEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fundingEs",
+            "columnName": "fundingEs",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fundingRu",
+            "columnName": "fundingRu",
             "affinity": "TEXT",
             "notNull": true
           },
@@ -79,7 +151,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b622bccfb8248604d988d43425c767b4')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '80cc35aca8baa2b7f2236757ac95f6f5')"
     ]
   }
 }

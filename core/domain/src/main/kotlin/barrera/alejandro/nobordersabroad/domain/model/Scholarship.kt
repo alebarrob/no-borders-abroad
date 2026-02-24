@@ -6,13 +6,11 @@ data class Scholarship(
     val id: String,
     val title: String,
     val countryCode: String,
-    val description: LocalizedText,
     val deadline: LocalDate,
-    val url: String
-) {
-    data class LocalizedText(
-        val en: String,
-        val es: String,
-        val ru: String
-    )
-}
+    val url: String,
+    val university: String,
+    val fieldsOfStudy: String,
+    val studyLanguages: String,
+    val funding: String,
+    val description: String
+)

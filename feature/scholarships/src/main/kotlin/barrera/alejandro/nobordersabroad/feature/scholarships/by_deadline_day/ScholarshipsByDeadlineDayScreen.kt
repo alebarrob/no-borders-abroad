@@ -17,11 +17,10 @@ import barrera.alejandro.nobordersabroad.feature.scholarships.R
 import barrera.alejandro.nobordersabroad.feature.scholarships.components.FailureScreen
 import barrera.alejandro.nobordersabroad.feature.scholarships.components.LoadingScreen
 import barrera.alejandro.nobordersabroad.feature.scholarships.components.ScholarshipCard
-import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipUi
+import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipItemUi
 import barrera.alejandro.nobordersabroad.ui.theme.LocalDimensions
 import barrera.alejandro.nobordersabroad.ui.theme.NoBordersAbroadTheme
 import java.time.LocalDate
-
 
 @Composable
 fun ScholarshipsByDeadlineDayScreen(
@@ -83,7 +82,7 @@ fun ScholarshipsByDeadlineDayScreen(
 
 @Composable
 private fun ScholarshipsByDeadlineDayList(
-    scholarships: List<ScholarshipUi>,
+    scholarships: List<ScholarshipItemUi>,
     onScholarshipClick: (String, String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -119,44 +118,26 @@ fun ScholarshipsByDeadlineDayScreenPreview() {
         ScholarshipsByDeadlineDayScreen(
             state = ScholarshipsByDeadlineDayState.Success(
                 scholarships = listOf(
-                    ScholarshipUi(
+                    ScholarshipItemUi(
                         id = "fullbright_us_2027",
                         title = "Fulbright",
-                        description = ScholarshipUi.LocalizedTextUi(
-                            en = "Study in the US",
-                            es = "Estudia en Estados Unidos",
-                            ru = "Учёба в США"
-                        ),
-                        deadline = LocalDate.of(2027, 4, 17),
                         country = "United States",
                         flagRes = R.drawable.flag_us_ic,
-                        url = "https://fulbrightprogram.org/"
+                        deadline = LocalDate.of(2027, 4, 17)
                     ),
-                    ScholarshipUi(
+                    ScholarshipItemUi(
                         id = "capes_br_2027",
                         title = "CAPES",
-                        description = ScholarshipUi.LocalizedTextUi(
-                            en = "Scholarships in Brazil",
-                            es = "Becas en Brasil",
-                            ru = "Стипендии в Бразилии"
-                        ),
-                        deadline = LocalDate.of(2027, 7, 20),
                         country = "Brazil",
                         flagRes = R.drawable.flag_br_ic,
-                        url = "https://www.gov.br/capes/"
+                        deadline = LocalDate.of(2027, 7, 20)
                     ),
-                    ScholarshipUi(
+                    ScholarshipItemUi(
                         id = "aecid_es_2027",
                         title = "MAEC-AECID",
-                        description = ScholarshipUi.LocalizedTextUi(
-                            en = "Scholarships in Spain",
-                            es = "Becas en España",
-                            ru = "Стипендии в Испании"
-                        ),
-                        deadline = LocalDate.of(2027, 9, 1),
                         country = "Spain",
                         flagRes = R.drawable.flag_es_ic,
-                        url = "https://www.aecid.es/"
+                        deadline = LocalDate.of(2027, 9, 1)
                     )
                 )
             ),

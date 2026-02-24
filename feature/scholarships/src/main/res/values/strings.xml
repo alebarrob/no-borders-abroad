@@ -7,6 +7,10 @@
     <string name="retry">Retry</string>
     <string name="deadline_until">Deadline until %1$s</string>
     <string name="scholarship_title_with_country">%1$s in %2$s</string>
+    <string name="university">University</string>
+    <string name="fields_of_study">Fields of study</string>
+    <string name="study_languages">Study languages</string>
+    <string name="funding">Funding</string>
     <string name="description_title">Description</string>
     <string name="view_application_details">View application details</string>
 </resources>

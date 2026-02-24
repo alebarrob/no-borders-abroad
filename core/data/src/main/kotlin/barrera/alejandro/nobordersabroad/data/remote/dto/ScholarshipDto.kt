@@ -8,9 +8,17 @@ data class ScholarshipDto(
     val countryCode: String,
     val deadlineIso: String,
     val url: String,
-    val descriptionEn: String,
-    val descriptionEs: String,
-    val descriptionRu: String,
+    val university: LocalizedTextDto,
+    val fieldsOfStudy: LocalizedTextDto,
+    val studyLanguages: LocalizedTextDto,
+    val funding: LocalizedTextDto,
+    val description: LocalizedTextDto,
     val isActive: Boolean,
     val updatedAt: Timestamp
-)
+) {
+    data class LocalizedTextDto(
+        val en: String,
+        val es: String,
+        val ru: String
+    )
+}

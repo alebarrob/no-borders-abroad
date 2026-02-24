@@ -7,6 +7,10 @@
     <string name="retry">Повторить</string>
     <string name="deadline_until">Срок подачи до %1$s</string>
     <string name="scholarship_title_with_country">%1$s - %2$s</string>
+    <string name="university">Университет</string>
+    <string name="fields_of_study">Области обучения</string>
+    <string name="study_languages">Языки обучения</string>
+    <string name="funding">Финансирование</string>
     <string name="description_title">Описание</string>
     <string name="view_application_details">Посмотреть детали подачи</string>
 </resources>

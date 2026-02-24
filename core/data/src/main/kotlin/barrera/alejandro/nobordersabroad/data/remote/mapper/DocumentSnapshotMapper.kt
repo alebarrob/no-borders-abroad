@@ -7,18 +7,49 @@ import com.google.firebase.firestore.DocumentSnapshot
 fun DocumentSnapshot.toScholarshipDto(): ScholarshipDto {
     val docId = id
 
-    fun reqString(field: String): String = requireNotNull(getString(field)) {
-        "Scholarship($docId) missing/invalid '$field' (expected String)"
-    }.also { value ->
-        require(value.isNotBlank()) { "Scholarship($docId) '$field' is blank" }
-    }
+    fun reqString(field: String): String =
+        requireNotNull(getString(field)) {
+            "Scholarship($docId) missing/invalid '$field' (expected String)"
+        }.also { value ->
+            require(value.isNotBlank()) { "Scholarship($docId) '$field' is blank" }
+        }
 
-    fun reqBool(field: String): Boolean = requireNotNull(getBoolean(field)) {
-        "Scholarship($docId) missing/invalid '$field' (expected Boolean)"
-    }
+    fun reqBool(field: String): Boolean =
+        requireNotNull(getBoolean(field)) {
+            "Scholarship($docId) missing/invalid '$field' (expected Boolean)"
+        }
 
-    fun reqTimestamp(field: String): Timestamp = requireNotNull(getTimestamp(field)) {
-        "Scholarship($docId) missing/invalid '$field' (expected Timestamp)"
+    fun reqTimestamp(field: String): Timestamp =
+        requireNotNull(getTimestamp(field)) {
+            "Scholarship($docId) missing/invalid '$field' (expected Timestamp)"
+        }
+
+    fun reqLocalized(field: String): ScholarshipDto.LocalizedTextDto {
+        val raw = requireNotNull(get(field)) {
+            "Scholarship($docId) missing '$field' (expected object with en/es/ru)"
+        }
+
+        val map = raw as? Map<*, *>
+            ?: error("Scholarship($docId) '$field' invalid (expected Map, got ${raw::class.java.simpleName})")
+
+        fun reqLang(lang: String): String {
+            val v = map[lang]
+
+            require(v is String) {
+                "Scholarship($docId) '$field.$lang' missing/invalid (expected String)"
+            }
+            require(v.isNotBlank()) {
+                "Scholarship($docId) '$field.$lang' is blank"
+            }
+
+            return v
+        }
+
+        return ScholarshipDto.LocalizedTextDto(
+            en = reqLang("en"),
+            es = reqLang("es"),
+            ru = reqLang("ru")
+        )
     }
 
     return ScholarshipDto(
@@ -27,9 +58,11 @@ fun DocumentSnapshot.toScholarshipDto(): ScholarshipDto {
         countryCode = reqString("countryCode"),
         deadlineIso = reqString("deadlineIso"),
         url = reqString("url"),
-        descriptionEn = reqString("descriptionEn"),
-        descriptionEs = reqString("descriptionEs"),
-        descriptionRu = reqString("descriptionRu"),
+        university = reqLocalized("university"),
+        fieldsOfStudy = reqLocalized("fieldsOfStudy"),
+        studyLanguages = reqLocalized("studyLanguages"),
+        funding = reqLocalized("funding"),
+        description = reqLocalized("description"),
         isActive = reqBool("isActive"),
         updatedAt = reqTimestamp("updatedAt")
     )
