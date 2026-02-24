@@ -13,4 +13,5 @@
     <string name="funding">Финансирование</string>
     <string name="description_title">Описание</string>
     <string name="view_application_details">Посмотреть детали подачи</string>
+    <string name="and">и</string>
 </resources>

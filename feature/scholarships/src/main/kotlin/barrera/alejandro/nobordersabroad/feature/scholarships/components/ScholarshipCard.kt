@@ -21,6 +21,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import barrera.alejandro.nobordersabroad.feature.scholarships.R
+import barrera.alejandro.nobordersabroad.feature.scholarships.extensions.joinWithConjunction
 import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipItemUi
 import barrera.alejandro.nobordersabroad.ui.theme.LocalDimensions
 import barrera.alejandro.nobordersabroad.ui.theme.NoBordersAbroadTheme
@@ -64,7 +65,7 @@ fun ScholarshipCard(
                     text = stringResource(
                         R.string.scholarship_title_with_country,
                         scholarship.title,
-                        scholarship.country
+                        scholarship.countries.joinWithConjunction(stringResource(R.string.and))
                     ),
                     style = typography.titleMedium,
                     color = colors.onSurface
@@ -95,7 +96,7 @@ private fun ScholarshipCardPreview() {
             scholarship = ScholarshipItemUi(
                 id = "aecid_es_2027",
                 title = "MAEC-AECID",
-                country = "Spain",
+                countries = listOf("Spain", "France"),
                 flagRes = R.drawable.flag_es_ic,
                 deadline = LocalDate.of(2027, 9, 1)
             ),

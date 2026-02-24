@@ -6,7 +6,7 @@ import java.time.LocalDate
 data class ScholarshipDetailsUi(
     val id: String,
     val title: String,
-    val country: String,
+    val countries: List<String>,
     @field:DrawableRes val flagRes: Int,
     val deadline: LocalDate,
     val university: String,

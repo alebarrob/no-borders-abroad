@@ -28,7 +28,7 @@ data class ScholarshipEntity(
     val descriptionEs: String,
     val descriptionRu: String,
 
-    val countryCode: String,
+    val countryCodes: String,
     val deadlineEpochDay: Long,
     val url: String,
     val isActive: Boolean,

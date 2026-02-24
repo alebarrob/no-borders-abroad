@@ -121,21 +121,21 @@ fun ScholarshipsByDeadlineDayScreenPreview() {
                     ScholarshipItemUi(
                         id = "fullbright_us_2027",
                         title = "Fulbright",
-                        country = "United States",
+                        countries = listOf("United States"),
                         flagRes = R.drawable.flag_us_ic,
                         deadline = LocalDate.of(2027, 4, 17)
                     ),
                     ScholarshipItemUi(
                         id = "capes_br_2027",
                         title = "CAPES",
-                        country = "Brazil",
+                        countries = listOf("United States"),
                         flagRes = R.drawable.flag_br_ic,
                         deadline = LocalDate.of(2027, 7, 20)
                     ),
                     ScholarshipItemUi(
                         id = "aecid_es_2027",
                         title = "MAEC-AECID",
-                        country = "Spain",
+                        countries = listOf("United States"),
                         flagRes = R.drawable.flag_es_ic,
                         deadline = LocalDate.of(2027, 9, 1)
                     )

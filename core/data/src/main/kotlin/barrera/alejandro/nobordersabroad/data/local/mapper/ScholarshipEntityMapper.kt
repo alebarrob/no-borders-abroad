@@ -18,7 +18,14 @@ fun ScholarshipEntity.toScholarship(): Scholarship {
     return Scholarship(
         id = id,
         title = title,
-        countryCode = countryCode.uppercase(),
+        countryCodes = countryCodes
+            .split(",")
+            .map { code ->
+                code.trim()
+            }
+            .filter { code ->
+                code.isNotBlank()
+            },
         deadline = LocalDate.ofEpochDay(deadlineEpochDay),
         url = url,
         university = resolve(universityEn, universityEs, universityRu),
