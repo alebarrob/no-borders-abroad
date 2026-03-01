@@ -19,7 +19,9 @@ fun EntryProviderScope<NavKey>.scholarshipsEntryBuilder(
         )
     }
 
-    entry<ScholarshipsByDay> { key ->
+    entry<ScholarshipsByDay>(
+        metadata = ListDetailSceneStrategy.listPane()
+    ) { key ->
         val viewModel = hiltViewModel<ScholarshipsByDeadlineDayViewModel, ScholarshipsByDeadlineDayViewModel.Factory> { factory ->
             factory.create(key.dateIso)
         }
@@ -30,7 +32,9 @@ fun EntryProviderScope<NavKey>.scholarshipsEntryBuilder(
         )
     }
 
-    entry<ScholarshipDetails> { key ->
+    entry<ScholarshipDetails>(
+        metadata = ListDetailSceneStrategy.detailPane()
+    ) { key ->
         val viewModel = hiltViewModel<ScholarshipDetailsViewModel, ScholarshipDetailsViewModel.Factory> { factory ->
             factory.create(key.scholarshipId)
         }

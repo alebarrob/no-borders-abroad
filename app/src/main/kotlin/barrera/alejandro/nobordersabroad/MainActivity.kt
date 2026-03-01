@@ -8,15 +8,21 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import barrera.alejandro.nobordersabroad.components.TopBar
+import barrera.alejandro.nobordersabroad.extensions.replaceScholarshipDetails
+import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ListDetailSceneStrategy
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ScholarshipCalendar
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ScholarshipDetails
 import barrera.alejandro.nobordersabroad.feature.scholarships.navigation.ScholarshipsByDay
@@ -42,6 +48,11 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun NoBordersAbroadApp() {
     val backStack = rememberNavBackStack(ScholarshipCalendar)
+    val sceneStrategy = rememberScholarshipsSceneStrategy()
+
+    fun onBack() {
+        backStack.removeLastOrNull()
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -63,7 +74,7 @@ fun NoBordersAbroadApp() {
                     else -> ""
                 },
                 canNavigateBack = backStack.size > 1,
-                onNavigateBack = { backStack.removeLastOrNull() }
+                onNavigateBack = { onBack() }
             )
         }
     ) { innerPadding ->
@@ -73,28 +84,35 @@ fun NoBordersAbroadApp() {
                 .padding(paddingValues = innerPadding)
                 .consumeWindowInsets(paddingValues = innerPadding),
             onBack = {
-                backStack.removeLastOrNull()
+                onBack()
             },
             entryDecorators = listOf(
                 rememberSaveableStateHolderNavEntryDecorator(),
                 rememberViewModelStoreNavEntryDecorator()
             ),
+            sceneStrategy = sceneStrategy,
             entryProvider = entryProvider {
                 scholarshipsEntryBuilder(
                     onNavigateToScholarshipsByDayScreen = { dateIso ->
                         backStack.add(ScholarshipsByDay(dateIso = dateIso))
                     },
                     onNavigateToScholarshipDetailsScreen = { id, title ->
-                        backStack.add(
-                            ScholarshipDetails(
-                                scholarshipId = id,
-                                scholarshipTitle = title
-                            )
+                        backStack.replaceScholarshipDetails(
+                            ScholarshipDetails(scholarshipId = id, scholarshipTitle = title)
                         )
                     }
                 )
             }
         )
+    }
+}
+
+@Composable
+fun rememberScholarshipsSceneStrategy(): SceneStrategy<NavKey> {
+    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
+
+    return remember(windowSizeClass) {
+        ListDetailSceneStrategy(windowSizeClass)
     }
 }
 

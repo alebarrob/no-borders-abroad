@@ -1,8 +1,12 @@
 package barrera.alejandro.nobordersabroad.feature.scholarships.calendar
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -51,13 +55,15 @@ fun ScholarshipCalendarScreen(
         }
 
         is ScholarshipCalendarState.Success -> {
-            Calendar(
-                yearMonth = state.yearMonth,
-                markedDays = state.scholarshipDeadlines,
-                onPreviousMonthClicked = { onEvent(ScholarshipCalendarEvent.PreviousMonthClicked) },
-                onNextMonthClicked = { onEvent(ScholarshipCalendarEvent.NextMonthClicked) },
-                onDaySelected = { date -> onEvent(ScholarshipCalendarEvent.DaySelected(date)) },
-            )
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                Calendar(
+                    yearMonth = state.yearMonth,
+                    markedDays = state.scholarshipDeadlines,
+                    onPreviousMonthClicked = { onEvent(ScholarshipCalendarEvent.PreviousMonthClicked) },
+                    onNextMonthClicked = { onEvent(ScholarshipCalendarEvent.NextMonthClicked) },
+                    onDaySelected = { date -> onEvent(ScholarshipCalendarEvent.DaySelected(date)) },
+                )
+            }
         }
     }
 }
