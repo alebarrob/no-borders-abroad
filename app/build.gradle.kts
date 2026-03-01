@@ -32,5 +32,6 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(libs.androidx.hilt.work)
     implementation(libs.work.manager)
+    implementation(libs.androidx.material3.adaptive)
     ksp(libs.androidx.hilt.compiler)
 }

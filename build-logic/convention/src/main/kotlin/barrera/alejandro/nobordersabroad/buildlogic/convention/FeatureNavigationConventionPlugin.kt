@@ -32,6 +32,14 @@ class FeatureNavigationConventionPlugin : Plugin<Project> {
                     "implementation",
                     libs.findLibrary("androidx-hilt-navigation-compose").orElseThrow().get()
                 )
+                dependencies.add(
+                    "implementation",
+                    libs.findLibrary("androidx-material3-adaptive").orElseThrow().get()
+                )
+                dependencies.add(
+                    "implementation",
+                    libs.findLibrary("androidx-material3-adaptive-navigation3").orElseThrow().get()
+                )
             }
         }
     }
