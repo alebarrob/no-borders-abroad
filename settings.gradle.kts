@@ -29,5 +29,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "No Borders Abroad"
 include(":app")
-include(":core:domain", ":core:data", ":core:di", ":core:ui")
+include(":core:domain", ":core:data", ":core:di", ":core:ui", ":core:testing")
 include(":feature:scholarships")

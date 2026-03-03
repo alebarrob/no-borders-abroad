@@ -8,10 +8,10 @@ import java.time.LocalDate
 class RoomScholarshipLocalDataSource(
     private val dao: ScholarshipDao
 ) : ScholarshipLocalDataSource {
-    override fun observeBetween(start: LocalDate, end: LocalDate): Flow<List<ScholarshipEntity>> =
+    override fun getScholarshipsByDeadlineBetween(start: LocalDate, end: LocalDate): Flow<List<ScholarshipEntity>> =
         dao.getScholarshipsByDeadlineBetween(start.toEpochDay(), end.toEpochDay())
 
-    override fun observeById(id: String): Flow<ScholarshipEntity?> = dao.getScholarshipById(id)
+    override fun getScholarshipById(id: String): Flow<ScholarshipEntity?> = dao.getScholarshipById(id)
 
     override suspend fun upsertScholarships(scholarships: List<ScholarshipEntity>) =
         dao.upsertScholarships(scholarships)

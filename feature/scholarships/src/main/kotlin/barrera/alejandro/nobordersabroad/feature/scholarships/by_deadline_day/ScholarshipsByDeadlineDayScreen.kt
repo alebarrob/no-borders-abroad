@@ -1,6 +1,7 @@
 package barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import barrera.alejandro.nobordersabroad.feature.scholarships.R
@@ -18,6 +20,7 @@ import barrera.alejandro.nobordersabroad.feature.scholarships.components.Failure
 import barrera.alejandro.nobordersabroad.feature.scholarships.components.LoadingScreen
 import barrera.alejandro.nobordersabroad.feature.scholarships.components.ScholarshipCard
 import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipItemUi
+import barrera.alejandro.nobordersabroad.feature.scholarships.testing.ScholarshipTestTags
 import barrera.alejandro.nobordersabroad.ui.theme.LocalDimensions
 import barrera.alejandro.nobordersabroad.ui.theme.NoBordersAbroadTheme
 import java.time.LocalDate
@@ -55,27 +58,33 @@ fun ScholarshipsByDeadlineDayScreen(
 ) {
     val dimensions = LocalDimensions.current
 
-    when (state) {
-        ScholarshipsByDeadlineDayState.Loading -> LoadingScreen()
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag(ScholarshipTestTags.SCHOLARSHIPS_BY_DAY_SCREEN)
+    ) {
+        when (state) {
+            ScholarshipsByDeadlineDayState.Loading -> LoadingScreen()
 
-        ScholarshipsByDeadlineDayState.Failure -> {
-            FailureScreen(
-                onRetry = { onEvent(ScholarshipsByDeadlineDayEvent.Retry) }
-            )
-        }
+            ScholarshipsByDeadlineDayState.Failure -> {
+                FailureScreen(
+                    onRetry = { onEvent(ScholarshipsByDeadlineDayEvent.Retry) }
+                )
+            }
 
-        is ScholarshipsByDeadlineDayState.Success -> {
-            ScholarshipsByDeadlineDayList(
-                scholarships = state.scholarships,
-                onScholarshipClick = { id, title ->
-                    onEvent(
-                        ScholarshipsByDeadlineDayEvent.ScholarshipSelected(id, title)
-                    )
-                },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = dimensions.medium),
-            )
+            is ScholarshipsByDeadlineDayState.Success -> {
+                ScholarshipsByDeadlineDayList(
+                    scholarships = state.scholarships,
+                    onScholarshipClick = { id, title ->
+                        onEvent(
+                            ScholarshipsByDeadlineDayEvent.ScholarshipSelected(id, title)
+                        )
+                    },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = dimensions.medium),
+                )
+            }
         }
     }
 }
@@ -105,7 +114,9 @@ private fun ScholarshipsByDeadlineDayList(
                         scholarship.title
                     )
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(ScholarshipTestTags.scholarshipItem(scholarship.id))
             )
         }
     }

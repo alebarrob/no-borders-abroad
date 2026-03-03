@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
 interface ScholarshipLocalDataSource {
-    fun observeBetween(start: LocalDate, end: LocalDate): Flow<List<ScholarshipEntity>>
-    fun observeById(id: String): Flow<ScholarshipEntity?>
+    fun getScholarshipsByDeadlineBetween(start: LocalDate, end: LocalDate): Flow<List<ScholarshipEntity>>
+    fun getScholarshipById(id: String): Flow<ScholarshipEntity?>
     suspend fun upsertScholarships(scholarships: List<ScholarshipEntity>)
 }

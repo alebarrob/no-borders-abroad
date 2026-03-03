@@ -2,6 +2,7 @@ package barrera.alejandro.nobordersabroad.feature.scholarships.details
 
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -33,6 +35,7 @@ import barrera.alejandro.nobordersabroad.feature.scholarships.components.Failure
 import barrera.alejandro.nobordersabroad.feature.scholarships.components.LoadingScreen
 import barrera.alejandro.nobordersabroad.feature.scholarships.extensions.joinWithConjunction
 import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipDetailsUi
+import barrera.alejandro.nobordersabroad.feature.scholarships.testing.ScholarshipTestTags
 import barrera.alejandro.nobordersabroad.ui.theme.LocalDimensions
 import barrera.alejandro.nobordersabroad.ui.theme.NoBordersAbroadTheme
 import java.time.LocalDate
@@ -71,21 +74,27 @@ fun ScholarshipDetailsScreen(
 ) {
     val dimensions = LocalDimensions.current
 
-    when (state) {
-        ScholarshipDetailsState.Loading -> LoadingScreen()
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag(ScholarshipTestTags.SCHOLARSHIP_DETAILS_SCREEN)
+    ) {
+        when (state) {
+            ScholarshipDetailsState.Loading -> LoadingScreen()
 
-        ScholarshipDetailsState.Failure -> {
-            FailureScreen(onRetry = { onEvent(ScholarshipDetailsEvent.Retry) })
-        }
+            ScholarshipDetailsState.Failure -> {
+                FailureScreen(onRetry = { onEvent(ScholarshipDetailsEvent.Retry) })
+            }
 
-        is ScholarshipDetailsState.Success -> {
-            ScholarshipDetailsContent(
-                scholarship = state.scholarship,
-                onEvent = onEvent,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(all = dimensions.medium)
-            )
+            is ScholarshipDetailsState.Success -> {
+                ScholarshipDetailsContent(
+                    scholarship = state.scholarship,
+                    onEvent = onEvent,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(all = dimensions.medium)
+                )
+            }
         }
     }
 }

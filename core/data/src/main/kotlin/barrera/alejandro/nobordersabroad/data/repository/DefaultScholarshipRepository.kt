@@ -20,11 +20,10 @@ class DefaultScholarshipRepository(
     private val preferences: PreferencesLocalDataSource,
     private val dispatcher: CoroutineDispatcher
 ) : ScholarshipRepository {
-
     override fun getScholarshipsByDeadlineBetween(
         start: LocalDate,
         end: LocalDate
-    ): Flow<List<Scholarship>> = local.observeBetween(start, end)
+    ): Flow<List<Scholarship>> = local.getScholarshipsByDeadlineBetween(start, end)
         .map { entities ->
             entities.map { entity ->
                 entity.toScholarship()
@@ -32,7 +31,7 @@ class DefaultScholarshipRepository(
         }
         .flowOn(dispatcher)
 
-    override fun getScholarshipById(id: String): Flow<Scholarship?> = local.observeById(id)
+    override fun getScholarshipById(id: String): Flow<Scholarship?> = local.getScholarshipById(id)
         .map { entity ->
             entity?.toScholarship()
         }
