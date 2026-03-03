@@ -11,6 +11,14 @@ class UnitTestsConventionPlugin : Plugin<Project> {
                 "testImplementation",
                 libs.findLibrary("junit").orElseThrow().get()
             )
+            dependencies.add(
+                "testImplementation",
+                libs.findLibrary("turbine").orElseThrow().get()
+            )
+            dependencies.add(
+                "testImplementation",
+                libs.findLibrary("kotlinx-coroutines-test").orElseThrow().get()
+            )
         }
     }
 }

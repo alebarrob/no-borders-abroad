@@ -38,6 +38,5 @@ dependencies {
     implementation(libs.androidx.material3.adaptive)
     ksp(libs.androidx.hilt.compiler)
 
-    testImplementation(project(":core:testing"))
     androidTestImplementation(project(":core:testing"))
 }
