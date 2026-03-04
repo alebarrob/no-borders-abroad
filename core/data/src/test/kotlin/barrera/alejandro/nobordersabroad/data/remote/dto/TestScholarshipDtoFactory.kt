@@ -1,6 +1,5 @@
-package barrera.alejandro.nobordersabroad.testing.factory
+package barrera.alejandro.nobordersabroad.data.remote.dto
 
-import barrera.alejandro.nobordersabroad.data.remote.dto.ScholarshipDto
 import com.google.firebase.Timestamp
 
 object TestScholarshipDtoFactory {

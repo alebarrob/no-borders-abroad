@@ -1,15 +1,7 @@
 plugins {
-    alias(libs.plugins.nobordersabroad.android.library)
-}
-
-android {
-    namespace = "barrera.alejandro.nobordersabroad.testing"
+    alias(libs.plugins.nobordersabroad.jvm.library)
 }
 
 dependencies {
     implementation(project(":core:domain"))
-    implementation(project(":core:data"))
-    implementation(libs.kotlinx.coroutines.core)
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.firestore)
 }

@@ -6,7 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import barrera.alejandro.nobordersabroad.data.local.database.NoBordersAbroadDatabase
 import barrera.alejandro.nobordersabroad.data.local.entity.ScholarshipEntity
-import barrera.alejandro.nobordersabroad.testing.factory.TestScholarshipEntityFactory
+import barrera.alejandro.nobordersabroad.data.local.entity.TestScholarshipEntityFactory
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After

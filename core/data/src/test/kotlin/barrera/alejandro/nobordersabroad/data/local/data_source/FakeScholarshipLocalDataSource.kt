@@ -1,6 +1,5 @@
-package barrera.alejandro.nobordersabroad.testing.data_source
+package barrera.alejandro.nobordersabroad.data.local.data_source
 
-import barrera.alejandro.nobordersabroad.data.local.data_source.ScholarshipLocalDataSource
 import barrera.alejandro.nobordersabroad.data.local.entity.ScholarshipEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf

@@ -1,7 +1,7 @@
 package barrera.alejandro.nobordersabroad.di
 
 import barrera.alejandro.nobordersabroad.domain.repository.ScholarshipRepository
-import barrera.alejandro.nobordersabroad.testing.data.FakeScholarshipData
+import barrera.alejandro.nobordersabroad.testing.FakeScholarshipData
 import barrera.alejandro.nobordersabroad.testing.repository.FakeScholarshipRepository
 import dagger.Module
 import dagger.Provides

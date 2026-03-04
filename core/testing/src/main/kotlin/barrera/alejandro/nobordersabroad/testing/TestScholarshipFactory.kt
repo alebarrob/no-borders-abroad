@@ -1,4 +1,4 @@
-package barrera.alejandro.nobordersabroad.testing.factory
+package barrera.alejandro.nobordersabroad.testing
 
 import barrera.alejandro.nobordersabroad.domain.model.Scholarship
 import java.time.LocalDate

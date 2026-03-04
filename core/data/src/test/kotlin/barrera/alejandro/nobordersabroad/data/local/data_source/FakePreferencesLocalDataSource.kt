@@ -1,6 +1,4 @@
-package barrera.alejandro.nobordersabroad.testing.data_source
-
-import barrera.alejandro.nobordersabroad.data.local.data_source.PreferencesLocalDataSource
+package barrera.alejandro.nobordersabroad.data.local.data_source
 
 class FakePreferencesLocalDataSource(
     var lastSyncMs: Long = 0L

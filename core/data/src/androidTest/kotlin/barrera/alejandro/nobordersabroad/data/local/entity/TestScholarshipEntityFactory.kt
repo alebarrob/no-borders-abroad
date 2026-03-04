@@ -1,6 +1,5 @@
-package barrera.alejandro.nobordersabroad.testing.factory
+package barrera.alejandro.nobordersabroad.data.local.entity
 
-import barrera.alejandro.nobordersabroad.data.local.entity.ScholarshipEntity
 import java.time.LocalDate
 
 object TestScholarshipEntityFactory {
