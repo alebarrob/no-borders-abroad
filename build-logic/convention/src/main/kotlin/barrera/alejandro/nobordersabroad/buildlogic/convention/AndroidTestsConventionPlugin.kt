@@ -33,6 +33,10 @@ class AndroidTestsConventionPlugin : Plugin<Project> {
                 "androidTestImplementation",
                 libs.findLibrary("androidx-test-core").orElseThrow().get()
             )
+            dependencies.add(
+                "androidTestImplementation",
+                libs.findLibrary("kotlinx-coroutines-test").orElseThrow().get()
+            )
             plugins.withId("org.jetbrains.kotlin.plugin.compose") {
                 dependencies.add(
                     "androidTestImplementation",

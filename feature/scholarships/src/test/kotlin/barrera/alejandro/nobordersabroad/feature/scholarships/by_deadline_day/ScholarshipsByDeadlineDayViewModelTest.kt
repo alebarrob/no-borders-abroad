@@ -3,7 +3,7 @@ package barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day
 import app.cash.turbine.test
 import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipsByDeadlineDay
 import barrera.alejandro.nobordersabroad.feature.scholarships.MainDispatcherRule
-import barrera.alejandro.nobordersabroad.testing.TestScholarshipFactory
+import barrera.alejandro.nobordersabroad.testing.factory.TestScholarshipFactory
 import barrera.alejandro.nobordersabroad.testing.repository.FakeScholarshipRepository
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
