@@ -12,6 +12,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             pluginManager.apply("com.android.application")
             pluginManager.apply("com.google.gms.google-services")
             pluginManager.apply("com.google.firebase.crashlytics")
+            pluginManager.apply("org.jlleitschuh.gradle.ktlint")
 
             extensions.findByType(ApplicationExtension::class.java)?.apply {
                 compileSdk = 36

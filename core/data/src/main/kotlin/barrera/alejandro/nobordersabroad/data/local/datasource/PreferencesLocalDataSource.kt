@@ -1,4 +1,4 @@
-package barrera.alejandro.nobordersabroad.data.local.data_source
+package barrera.alejandro.nobordersabroad.data.local.datasource
 
 interface PreferencesLocalDataSource {
     suspend fun getLastSyncMs(): Long

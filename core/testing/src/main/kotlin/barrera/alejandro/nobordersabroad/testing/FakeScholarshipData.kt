@@ -17,7 +17,7 @@ object FakeScholarshipData {
                 fieldsOfStudy = "CS",
                 studyLanguages = "English",
                 funding = "Full",
-                description = "Desc 1"
+                description = "Desc 1",
             ),
             Scholarship(
                 id = "sch_2",
@@ -29,8 +29,8 @@ object FakeScholarshipData {
                 fieldsOfStudy = "Math",
                 studyLanguages = "French",
                 funding = "Partial",
-                description = "Desc 2"
-            )
+                description = "Desc 2",
+            ),
         )
     }
 }

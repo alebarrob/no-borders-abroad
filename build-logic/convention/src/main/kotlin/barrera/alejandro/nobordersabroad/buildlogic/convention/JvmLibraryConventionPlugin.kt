@@ -13,6 +13,7 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
         with(target) {
             pluginManager.apply("java-library")
             pluginManager.apply("org.jetbrains.kotlin.jvm")
+            pluginManager.apply("org.jlleitschuh.gradle.ktlint")
 
             extensions.configure<JavaPluginExtension> {
                 sourceCompatibility = JavaVersion.VERSION_17

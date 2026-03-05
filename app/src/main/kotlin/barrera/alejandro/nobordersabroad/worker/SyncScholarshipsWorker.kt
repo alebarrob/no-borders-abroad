@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import barrera.alejandro.nobordersabroad.domain.use_case.SyncScholarships
+import barrera.alejandro.nobordersabroad.domain.usecase.SyncScholarships
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.io.IOException

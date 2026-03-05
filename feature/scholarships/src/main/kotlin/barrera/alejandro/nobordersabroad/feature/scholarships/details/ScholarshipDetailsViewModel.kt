@@ -2,7 +2,7 @@ package barrera.alejandro.nobordersabroad.feature.scholarships.details
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipDetails
+import barrera.alejandro.nobordersabroad.domain.usecase.GetScholarshipDetails
 import barrera.alejandro.nobordersabroad.feature.scholarships.mapper.toScholarshipDetailsUi
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory

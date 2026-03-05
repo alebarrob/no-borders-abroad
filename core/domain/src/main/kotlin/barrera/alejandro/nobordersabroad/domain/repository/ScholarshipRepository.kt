@@ -7,7 +7,7 @@ import java.time.LocalDate
 interface ScholarshipRepository {
     fun getScholarshipsByDeadlineBetween(
         start: LocalDate,
-        end: LocalDate
+        end: LocalDate,
     ): Flow<List<Scholarship>>
 
     fun getScholarshipById(id: String): Flow<Scholarship?>

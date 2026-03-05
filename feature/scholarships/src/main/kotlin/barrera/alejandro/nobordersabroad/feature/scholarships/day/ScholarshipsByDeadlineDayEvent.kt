@@ -1,4 +1,4 @@
-package barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day
+package barrera.alejandro.nobordersabroad.feature.scholarships.day
 
 sealed interface ScholarshipsByDeadlineDayEvent {
     data class ScholarshipSelected(

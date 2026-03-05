@@ -1,4 +1,4 @@
-package barrera.alejandro.nobordersabroad.data.local.data_source
+package barrera.alejandro.nobordersabroad.data.local.datasource
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit

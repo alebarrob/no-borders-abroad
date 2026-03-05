@@ -3,8 +3,8 @@ package barrera.alejandro.nobordersabroad.feature.scholarships.navigation
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day.ScholarshipsByDeadlineDayScreen
-import barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day.ScholarshipsByDeadlineDayViewModel
+import barrera.alejandro.nobordersabroad.feature.scholarships.day.ScholarshipsByDeadlineDayScreen
+import barrera.alejandro.nobordersabroad.feature.scholarships.day.ScholarshipsByDeadlineDayViewModel
 import barrera.alejandro.nobordersabroad.feature.scholarships.calendar.ScholarshipCalendarScreen
 import barrera.alejandro.nobordersabroad.feature.scholarships.details.ScholarshipDetailsScreen
 import barrera.alejandro.nobordersabroad.feature.scholarships.details.ScholarshipDetailsViewModel

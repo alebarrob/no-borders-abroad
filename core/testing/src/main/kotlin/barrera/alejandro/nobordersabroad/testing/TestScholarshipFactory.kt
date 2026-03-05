@@ -6,7 +6,7 @@ import java.time.LocalDate
 object TestScholarshipFactory {
     fun create(
         id: String = "sch_1",
-        deadline: LocalDate = LocalDate.of(2026, 3, 21)
+        deadline: LocalDate = LocalDate.of(2026, 3, 21),
     ) = Scholarship(
         id = id,
         title = "Test title",
@@ -17,6 +17,6 @@ object TestScholarshipFactory {
         fieldsOfStudy = "CS",
         studyLanguages = "English",
         funding = "Full",
-        description = "Test description"
+        description = "Test description",
     )
 }

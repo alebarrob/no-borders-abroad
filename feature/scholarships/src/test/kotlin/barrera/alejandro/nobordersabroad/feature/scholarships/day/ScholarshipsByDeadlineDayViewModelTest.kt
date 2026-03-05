@@ -1,7 +1,7 @@
-package barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day
+package barrera.alejandro.nobordersabroad.feature.scholarships.day
 
 import app.cash.turbine.test
-import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipsByDeadlineDay
+import barrera.alejandro.nobordersabroad.domain.usecase.GetScholarshipsByDeadlineDay
 import barrera.alejandro.nobordersabroad.feature.scholarships.MainDispatcherRule
 import barrera.alejandro.nobordersabroad.testing.TestScholarshipFactory
 import barrera.alejandro.nobordersabroad.testing.repository.FakeScholarshipRepository

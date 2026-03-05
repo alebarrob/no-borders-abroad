@@ -1,8 +1,8 @@
 package barrera.alejandro.nobordersabroad.data.repository
 
-import barrera.alejandro.nobordersabroad.data.local.data_source.FakePreferencesLocalDataSource
-import barrera.alejandro.nobordersabroad.data.local.data_source.FakeScholarshipLocalDataSource
-import barrera.alejandro.nobordersabroad.data.remote.data_source.FakeScholarshipRemoteDataSource
+import barrera.alejandro.nobordersabroad.data.local.datasource.FakePreferencesLocalDataSource
+import barrera.alejandro.nobordersabroad.data.local.datasource.FakeScholarshipLocalDataSource
+import barrera.alejandro.nobordersabroad.data.remote.datasource.FakeScholarshipRemoteDataSource
 import barrera.alejandro.nobordersabroad.data.remote.dto.TestScholarshipDtoFactory
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest

@@ -1,4 +1,4 @@
-package barrera.alejandro.nobordersabroad.data.remote.data_source
+package barrera.alejandro.nobordersabroad.data.remote.datasource
 
 import barrera.alejandro.nobordersabroad.data.remote.dto.ScholarshipDto
 import barrera.alejandro.nobordersabroad.data.remote.mapper.toScholarshipDto

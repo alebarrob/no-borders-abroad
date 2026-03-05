@@ -1,4 +1,4 @@
-package barrera.alejandro.nobordersabroad.data.local.data_source
+package barrera.alejandro.nobordersabroad.data.local.datasource
 
 import barrera.alejandro.nobordersabroad.data.local.dao.ScholarshipDao
 import barrera.alejandro.nobordersabroad.data.local.entity.ScholarshipEntity

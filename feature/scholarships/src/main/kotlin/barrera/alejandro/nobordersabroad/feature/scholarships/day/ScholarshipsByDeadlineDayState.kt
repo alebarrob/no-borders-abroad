@@ -1,4 +1,4 @@
-package barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day
+package barrera.alejandro.nobordersabroad.feature.scholarships.day
 
 import barrera.alejandro.nobordersabroad.feature.scholarships.model.ScholarshipItemUi
 

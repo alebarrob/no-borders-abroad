@@ -1,9 +1,9 @@
-package barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day
+package barrera.alejandro.nobordersabroad.feature.scholarships.day
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import barrera.alejandro.nobordersabroad.domain.model.Scholarship
-import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipsByDeadlineDay
+import barrera.alejandro.nobordersabroad.domain.usecase.GetScholarshipsByDeadlineDay
 import barrera.alejandro.nobordersabroad.feature.scholarships.mapper.toScholarshipItemUi
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory

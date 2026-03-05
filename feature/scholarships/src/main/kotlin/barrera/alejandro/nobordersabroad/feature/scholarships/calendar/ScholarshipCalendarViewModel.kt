@@ -3,7 +3,7 @@ package barrera.alejandro.nobordersabroad.feature.scholarships.calendar
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import barrera.alejandro.nobordersabroad.domain.model.Scholarship
-import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipsByDeadlineMonth
+import barrera.alejandro.nobordersabroad.domain.usecase.GetScholarshipsByDeadlineMonth
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow

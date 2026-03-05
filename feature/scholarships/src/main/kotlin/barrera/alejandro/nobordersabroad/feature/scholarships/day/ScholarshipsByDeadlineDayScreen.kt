@@ -1,4 +1,4 @@
-package barrera.alejandro.nobordersabroad.feature.scholarships.by_deadline_day
+package barrera.alejandro.nobordersabroad.feature.scholarships.day
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box

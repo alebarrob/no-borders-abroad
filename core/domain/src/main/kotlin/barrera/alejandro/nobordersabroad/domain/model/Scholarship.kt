@@ -12,5 +12,5 @@ data class Scholarship(
     val fieldsOfStudy: String,
     val studyLanguages: String,
     val funding: String,
-    val description: String
+    val description: String,
 )
