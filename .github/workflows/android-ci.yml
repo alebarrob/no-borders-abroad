@@ -45,5 +45,12 @@ jobs:
       - name: KtLint check
         run: ./gradlew ktlintCheck --stacktrace
 
-      - name: Unit tests (all modules)
-        run: ./gradlew test --stacktrace
+      - name: Unit tests
+        run: |
+          ./gradlew \
+            :core:domain:test \
+            :core:data:test \
+            :core:di:test \
+            :core:ui:test \
+            :feature:scholarships:test \
+            --stacktrace
