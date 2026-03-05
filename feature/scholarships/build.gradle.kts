@@ -15,4 +15,6 @@ dependencies {
     implementation(project(":core:di"))
     implementation(project(":core:ui"))
     implementation(libs.androidx.lifecycle.runtime.compose)
+
+    testImplementation(project(":core:testing"))
 }

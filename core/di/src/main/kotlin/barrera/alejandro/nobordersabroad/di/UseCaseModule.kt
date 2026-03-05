@@ -1,10 +1,10 @@
 package barrera.alejandro.nobordersabroad.di
 
 import barrera.alejandro.nobordersabroad.domain.repository.ScholarshipRepository
-import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipDetails
-import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipsByDeadlineDay
-import barrera.alejandro.nobordersabroad.domain.use_case.GetScholarshipsByDeadlineMonth
-import barrera.alejandro.nobordersabroad.domain.use_case.SyncScholarships
+import barrera.alejandro.nobordersabroad.domain.usecase.GetScholarshipDetails
+import barrera.alejandro.nobordersabroad.domain.usecase.GetScholarshipsByDeadlineDay
+import barrera.alejandro.nobordersabroad.domain.usecase.GetScholarshipsByDeadlineMonth
+import barrera.alejandro.nobordersabroad.domain.usecase.SyncScholarships
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

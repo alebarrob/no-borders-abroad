@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -34,6 +35,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import barrera.alejandro.nobordersabroad.feature.scholarships.R
+import barrera.alejandro.nobordersabroad.feature.scholarships.testing.ScholarshipTestTags
 import barrera.alejandro.nobordersabroad.ui.theme.LocalDimensions
 import barrera.alejandro.nobordersabroad.ui.theme.LocalOpacity
 import barrera.alejandro.nobordersabroad.ui.theme.NoBordersAbroadTheme
@@ -237,47 +239,57 @@ private fun DayCell(
         ).joinToString(CONTENT_DESCRIPTION_SEPARATOR)
     }
 
-    Column(
-        modifier = modifier
-            .width(dimensions.large)
-            .wrapContentHeight()
-            .clearAndSetSemantics {
-                this.contentDescription = contentDescription
-                if (isClickable) role = Role.Button else disabled()
-            }
-            .clickable(
-                enabled = isClickable,
-                onClick = onClick
-            ),
-        horizontalAlignment = Alignment.CenterHorizontally
+    val dayTestTag = remember(cell.date, isClickable) {
+        if (isClickable) ScholarshipTestTags.calendarDay(dateIso = cell.date.toString()) else null
+    }
+
+    Box(
+        modifier = modifier.then(
+            if (dayTestTag != null) Modifier.testTag(dayTestTag) else Modifier
+        )
     ) {
-        Box(
-            modifier = Modifier
-                .size(dimensions.large)
-                .clip(CircleShape)
-                .background(if (isToday) colors.secondary else Color.Transparent),
-            contentAlignment = Alignment.Center
+        Column(
+            modifier = modifier
+                .width(dimensions.large)
+                .wrapContentHeight()
+                .clearAndSetSemantics {
+                    this.contentDescription = contentDescription
+                    if (isClickable) role = Role.Button else disabled()
+                }
+                .clickable(
+                    enabled = isClickable,
+                    onClick = onClick
+                ),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = cell.date.dayOfMonth.toString(),
-                style = typography.bodyLarge,
-                color = when {
-                    isToday -> colors.onSecondary
-                    cell.enabled -> colors.onBackground
-                    else -> colors.onBackground.copy(alpha = opacity.disabled)
-                },
-                textAlign = TextAlign.Center
+            Box(
+                modifier = Modifier
+                    .size(dimensions.large)
+                    .clip(CircleShape)
+                    .background(if (isToday) colors.secondary else Color.Transparent),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = cell.date.dayOfMonth.toString(),
+                    style = typography.bodyLarge,
+                    color = when {
+                        isToday -> colors.onSecondary
+                        cell.enabled -> colors.onBackground
+                        else -> colors.onBackground.copy(alpha = opacity.disabled)
+                    },
+                    textAlign = TextAlign.Center
+                )
+            }
+
+            Spacer(Modifier.height(dimensions.small))
+
+            Box(
+                modifier = Modifier
+                    .size(dimensions.small)
+                    .clip(CircleShape)
+                    .background(color = if (hasDot) colors.tertiary else Color.Transparent)
             )
         }
-
-        Spacer(Modifier.height(dimensions.small))
-
-        Box(
-            modifier = Modifier
-                .size(dimensions.small)
-                .clip(CircleShape)
-                .background(color = if (hasDot) colors.tertiary else Color.Transparent)
-        )
     }
 }
 

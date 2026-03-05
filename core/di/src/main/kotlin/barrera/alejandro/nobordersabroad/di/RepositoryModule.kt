@@ -3,9 +3,9 @@ package barrera.alejandro.nobordersabroad.di
 import barrera.alejandro.nobordersabroad.data.repository.DefaultScholarshipRepository
 import barrera.alejandro.nobordersabroad.domain.repository.ScholarshipRepository
 import barrera.alejandro.nobordersabroad.IoDispatcher
-import barrera.alejandro.nobordersabroad.data.local.data_source.PreferencesLocalDataSource
-import barrera.alejandro.nobordersabroad.data.local.data_source.ScholarshipLocalDataSource
-import barrera.alejandro.nobordersabroad.data.remote.data_source.ScholarshipRemoteDataSource
+import barrera.alejandro.nobordersabroad.data.local.datasource.PreferencesLocalDataSource
+import barrera.alejandro.nobordersabroad.data.local.datasource.ScholarshipLocalDataSource
+import barrera.alejandro.nobordersabroad.data.remote.datasource.ScholarshipRemoteDataSource
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

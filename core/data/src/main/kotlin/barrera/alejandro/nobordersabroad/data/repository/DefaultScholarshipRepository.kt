@@ -1,9 +1,9 @@
 package barrera.alejandro.nobordersabroad.data.repository
 
-import barrera.alejandro.nobordersabroad.data.local.data_source.PreferencesLocalDataSource
-import barrera.alejandro.nobordersabroad.data.local.data_source.ScholarshipLocalDataSource
+import barrera.alejandro.nobordersabroad.data.local.datasource.PreferencesLocalDataSource
+import barrera.alejandro.nobordersabroad.data.local.datasource.ScholarshipLocalDataSource
 import barrera.alejandro.nobordersabroad.data.local.mapper.toScholarship
-import barrera.alejandro.nobordersabroad.data.remote.data_source.ScholarshipRemoteDataSource
+import barrera.alejandro.nobordersabroad.data.remote.datasource.ScholarshipRemoteDataSource
 import barrera.alejandro.nobordersabroad.data.remote.mapper.toScholarshipEntity
 import barrera.alejandro.nobordersabroad.domain.model.Scholarship
 import barrera.alejandro.nobordersabroad.domain.repository.ScholarshipRepository
@@ -20,11 +20,10 @@ class DefaultScholarshipRepository(
     private val preferences: PreferencesLocalDataSource,
     private val dispatcher: CoroutineDispatcher
 ) : ScholarshipRepository {
-
     override fun getScholarshipsByDeadlineBetween(
         start: LocalDate,
         end: LocalDate
-    ): Flow<List<Scholarship>> = local.observeBetween(start, end)
+    ): Flow<List<Scholarship>> = local.getScholarshipsByDeadlineBetween(start, end)
         .map { entities ->
             entities.map { entity ->
                 entity.toScholarship()
@@ -32,7 +31,7 @@ class DefaultScholarshipRepository(
         }
         .flowOn(dispatcher)
 
-    override fun getScholarshipById(id: String): Flow<Scholarship?> = local.observeById(id)
+    override fun getScholarshipById(id: String): Flow<Scholarship?> = local.getScholarshipById(id)
         .map { entity ->
             entity?.toScholarship()
         }

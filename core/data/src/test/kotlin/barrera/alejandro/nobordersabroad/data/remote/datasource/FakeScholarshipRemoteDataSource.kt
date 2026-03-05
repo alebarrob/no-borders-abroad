@@ -1,0 +1,17 @@
+package barrera.alejandro.nobordersabroad.data.remote.datasource
+
+import barrera.alejandro.nobordersabroad.data.remote.dto.ScholarshipDto
+
+class FakeScholarshipRemoteDataSource : ScholarshipRemoteDataSource {
+    var lastSyncMsReceived: Long? = null
+
+    var nextResult: List<ScholarshipDto> = emptyList()
+    var nextError: Throwable? = null
+
+    override suspend fun fetchUpdatedScholarshipsSince(lastSyncMs: Long): List<ScholarshipDto> {
+        lastSyncMsReceived = lastSyncMs
+        nextError?.let { error -> throw error }
+
+        return nextResult
+    }
+}

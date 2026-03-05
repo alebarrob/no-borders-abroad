@@ -2,12 +2,12 @@ package barrera.alejandro.nobordersabroad.di
 
 import android.content.Context
 import barrera.alejandro.nobordersabroad.data.local.dao.ScholarshipDao
-import barrera.alejandro.nobordersabroad.data.local.data_source.DataStorePreferencesLocalDataSource
-import barrera.alejandro.nobordersabroad.data.local.data_source.PreferencesLocalDataSource
-import barrera.alejandro.nobordersabroad.data.local.data_source.RoomScholarshipLocalDataSource
-import barrera.alejandro.nobordersabroad.data.local.data_source.ScholarshipLocalDataSource
-import barrera.alejandro.nobordersabroad.data.remote.data_source.FirestoreScholarshipRemoteDataSource
-import barrera.alejandro.nobordersabroad.data.remote.data_source.ScholarshipRemoteDataSource
+import barrera.alejandro.nobordersabroad.data.local.datasource.DataStorePreferencesLocalDataSource
+import barrera.alejandro.nobordersabroad.data.local.datasource.PreferencesLocalDataSource
+import barrera.alejandro.nobordersabroad.data.local.datasource.RoomScholarshipLocalDataSource
+import barrera.alejandro.nobordersabroad.data.local.datasource.ScholarshipLocalDataSource
+import barrera.alejandro.nobordersabroad.data.remote.datasource.FirestoreScholarshipRemoteDataSource
+import barrera.alejandro.nobordersabroad.data.remote.datasource.ScholarshipRemoteDataSource
 import com.google.firebase.firestore.FirebaseFirestore
 import dagger.Module
 import dagger.Provides
