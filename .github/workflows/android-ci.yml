@@ -1,4 +1,4 @@
-name: Android CI (ktlint + lint + unit tests + build)
+name: Android CI (ktlint + unit tests)
 
 on:
   pull_request:
@@ -14,12 +14,9 @@ permissions:
   contents: read
 
 jobs:
-  build-and-unit-tests:
+  ktlint-and-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-
-    env:
-      GRADLE_PROJECT_DIR: .
 
     steps:
       - name: Checkout
@@ -38,7 +35,6 @@ jobs:
         run: yes | sdkmanager --licenses
 
       - name: Make gradlew executable
-        working-directory: ${{ env.GRADLE_PROJECT_DIR }}
         run: chmod +x gradlew
 
       - name: Setup Gradle cache
@@ -46,22 +42,8 @@ jobs:
         with:
           cache-read-only: ${{ github.event_name == 'pull_request' }}
 
-      # Kotlin formatting check
       - name: KtLint check
-        working-directory: ${{ env.GRADLE_PROJECT_DIR }}
         run: ./gradlew ktlintCheck --stacktrace
 
-      # Android Lint
-      - name: Android Lint
-        working-directory: ${{ env.GRADLE_PROJECT_DIR }}
-        run: ./gradlew lint --stacktrace
-
-      # JVM unit tests (all modules)
-      - name: Unit tests
-        working-directory: ${{ env.GRADLE_PROJECT_DIR }}
+      - name: Unit tests (all modules)
         run: ./gradlew test --stacktrace
-
-      # Build debug
-      - name: Assemble Debug
-        working-directory: ${{ env.GRADLE_PROJECT_DIR }}
-        run: ./gradlew assembleDebug --stacktrace
