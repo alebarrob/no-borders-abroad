@@ -48,10 +48,17 @@ The project follows **Clean Architecture** principles and a strictly **Modulariz
 
 ## 📸 Screenshots
 
-| Device     | Calendar                                                | Scholarships                                        | Details                                               |
-|------------|---------------------------------------------------------|-----------------------------------------------------|-------------------------------------------------------|
-| **Phone**  | <img src="screenshots/calendar-phone.png" width="220">  | <img src="screenshots/list-phone.png" width="220">  | <img src="screenshots/detail-phone.png" width="220">  |
-| **Tablet** | <img src="screenshots/calendar-tablet.png" width="320"> | <img src="screenshots/list-tablet.png" width="320"> | <img src="screenshots/detail-tablet.png" width="320"> |
+### Phone
+
+| Calendar                                                | Scholarships                                        | Details                                               |
+|---------------------------------------------------------|-----------------------------------------------------|-------------------------------------------------------|
+| <img src="screenshots/calendar-phone.png" width="230"/> | <img src="screenshots/list-phone.png" width="230"/> | <img src="screenshots/detail-phone.png" width="230"/> |
+
+### Tablet
+
+| Calendar                                                 | Scholarships                                         | Details                                                |
+|----------------------------------------------------------|------------------------------------------------------|--------------------------------------------------------|
+| <img src="screenshots/calendar-tablet.png" width="450"/> | <img src="screenshots/list-tablet.png" width="450"/> | <img src="screenshots/detail-tablet.png" width="450"/> |
 
 ---
 *Developed with ❤️ by [Alejandro Barrera](https://www.linkedin.com/in/alejandro-barrera-robles/)*
