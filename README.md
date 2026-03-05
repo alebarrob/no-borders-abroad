@@ -1,6 +1,6 @@
 # No Borders Abroad 🌍✈️
 
-**No Borders Abroad** is an Android application designed to help students and researchers find scholarship opportunities worldwide. This project serves as a showcase of modern Android development practices, demonstrating a deep understanding of architecture, modularization, and the latest Jetpack libraries.
+**No Borders Abroad** is an Android application designed to help students and researchers find scholarship opportunities worldwide. This project serves as a showcase of modern Android development practices, demonstrating a deep understanding of architecture, modularization and the latest Jetpack libraries.
 
 ## 🚀 Key Features
 
