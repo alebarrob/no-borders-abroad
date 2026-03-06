@@ -11,7 +11,7 @@ interface ScholarshipDao {
 
     @Query("""
         SELECT * FROM scholarships
-        WHERE deadlineEpochDay BETWEEN :startEpochDay AND :endEpochDay
+        WHERE deadlineEpochDay BETWEEN :startEpochDay AND :endEpochDay AND isActive = 1
         ORDER BY deadlineEpochDay ASC
     """)
     fun getScholarshipsByDeadlineBetween(
